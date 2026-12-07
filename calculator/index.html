@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Calculator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>Advance Calculator</h1>
+      <p>Scientific • History • Keyboard Support</p>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" title="Toggle theme">🌙</button>
+      <button id="copyBtn" title="Copy result">Copy</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="calc-card">
+      <div class="tabs">
+        <button class="tab active" data-mode="standard">Standard</button>
+        <button class="tab" data-mode="scientific">Scientific</button>
+        <button class="tab" data-mode="converter">Converter</button>
+      </div>
+
+      <div class="display">
+        <div id="historyPreview" class="history-preview"></div>
+        <input id="expression" type="text" autocomplete="off" spellcheck="false" placeholder="0" />
+        <div class="result-row">
+          <span>=</span>
+          <div id="result">0</div>
+        </div>
+        <div class="meta"><span id="modeLabel">Standard Mode</span><span id="degRad">DEG</span></div>
+      </div>
+
+      <div id="standardKeys" class="keys">
+        <button class="key danger" data-action="clear">C</button>
+        <button class="key" data-action="back">⌫</button>
+        <button class="key op" data-insert="%">%</button>
+        <button class="key op" data-insert="/">÷</button>
+        <button class="key" data-insert="7">7</button>
+        <button class="key" data-insert="8">8</button>
+        <button class="key" data-insert="9">9</button>
+        <button class="key op" data-insert="*">×</button>
+        <button class="key" data-insert="4">4</button>
+        <button class="key" data-insert="5">5</button>
+        <button class="key" data-insert="6">6</button>
+        <button class="key op" data-insert="-">−</button>
+        <button class="key" data-insert="1">1</button>
+        <button class="key" data-insert="2">2</button>
+        <button class="key" data-insert="3">3</button>
+        <button class="key op" data-insert="+">+</button>
+        <button class="key" data-action="sign">±</button>
+        <button class="key" data-insert="0">0</button>
+        <button class="key" data-insert=".">.</button>
+        <button class="key equal" data-action="equals">=</button>
+      </div>
+
+      <div id="scientificKeys" class="keys scientific hidden">
+        <button class="key fn" data-insert="sin(">sin</button>
+        <button class="key fn" data-insert="cos(">cos</button>
+        <button class="key fn" data-insert="tan(">tan</button>
+        <button class="key fn" data-insert="π">π</button>
+        <button class="key fn" data-insert="e">e</button>
+        <button class="key fn" data-insert="sqrt(">√</button>
+        <button class="key fn" data-insert="^">x^y</button>
+        <button class="key fn" data-insert="log(">log</button>
+        <button class="key fn" data-insert="ln(">ln</button>
+        <button class="key fn" data-insert="!">n!</button>
+        <button class="key" data-insert="(">(</button>
+        <button class="key" data-insert=")">)</button>
+        <button class="key" data-insert="**2">x²</button>
+        <button class="key" data-insert="1/">1/x</button>
+        <button class="key" data-action="toggleDeg">DEG/RAD</button>
+        <button class="key" data-action="clear">C</button>
+        <button class="key" data-action="back">⌫</button>
+        <button class="key op" data-insert="%">%</button>
+        <button class="key op" data-insert="/">÷</button>
+        <button class="key" data-insert="7">7</button>
+        <button class="key" data-insert="8">8</button>
+        <button class="key" data-insert="9">9</button>
+        <button class="key op" data-insert="*">×</button>
+        <button class="key" data-insert="4">4</button>
+        <button class="key" data-insert="5">5</button>
+        <button class="key" data-insert="6">6</button>
+        <button class="key op" data-insert="-">−</button>
+        <button class="key" data-insert="1">1</button>
+        <button class="key" data-insert="2">2</button>
+        <button class="key" data-insert="3">3</button>
+        <button class="key op" data-insert="+">+</button>
+        <button class="key" data-insert="0">0</button>
+        <button class="key" data-insert=".">.</button>
+        <button class="key" data-action="ans">ANS</button>
+        <button class="key equal" data-action="equals">=</button>
+      </div>
+
+      <div id="converterPanel" class="converter hidden">
+        <label>Converter Type
+          <select id="convType"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="currency">Currency (approx)</option></select>
+        </label>
+        <div class="conv-grid">
+          <label>From<input id="convInput" type="number" value="1"><select id="convFrom"></select></label>
+          <div class="swap">⇄</div>
+          <label>To<input id="convOutput" type="text" readonly><select id="convTo"></select></label>
+        </div>
+        <p class="hint">Currency rates are approximate demo rates, not live rates.</p>
+      </div>
+
+      <div class="quick">
+        <button data-insert="Ans">ANS</button>
+        <button data-action="memoryAdd">M+</button>
+        <button data-action="memoryRecall">MR</button>
+        <button data-action="memoryClear">MC</button>
+        <span id="memoryBadge">Memory: 0</span>
+      </div>
+    </section>
+
+    <aside class="history-card">
+      <div class="history-head"><h2>History</h2><button id="clearHistory">Clear</button></div>
+      <div id="historyList" class="history-list"><p class="empty">No calculations yet. Try 12 × 8 + sin(30)</p></div>
+      <div class="shortcuts">
+        <h3>Keyboard</h3>
+        <p><b>Enter</b> = Equals &nbsp; <b>Esc</b> = Clear &nbsp; <b>Backspace</b> = Delete</p>
+        <p><b>^</b> Power &nbsp; <b>%</b> Percent &nbsp; <b>!</b> Factorial</p>
+      </div>
+    </aside>
+  </main>
+  <footer>Made with HTML • CSS • JS — No libraries. Open <b>index.html</b> directly.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
