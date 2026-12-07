@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accordion Image Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1>Accordion Gallery</h1>
+    <p>Hover or click to expand &bull; Free stock photos</p>
+  </header>
+
+  <main class="gallery" id="gallery">
+    <article class="panel active" tabindex="0" data-title="The Alps">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" alt="Mountains">
+      <div class="content">
+        <span class="tag">Switzerland</span>
+        <h2>The Alps</h2>
+        <p>Snow-capped peaks, fresh air and endless views above the clouds.</p>
+      </div>
+      <span class="number">01</span>
+    </article>
+
+    <article class="panel" tabindex="0" data-title="Golden Coast">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" alt="Beach">
+      <div class="content">
+        <span class="tag">Maldives</span>
+        <h2>Golden Coast</h2>
+        <p>Warm sand, turquoise water and a sunset that never gets old.</p>
+      </div>
+      <span class="number">02</span>
+    </article>
+
+    <article class="panel" tabindex="0" data-title="Emerald Forest">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80" alt="Forest">
+      <div class="content">
+        <span class="tag">Oregon, USA</span>
+        <h2>Emerald Forest</h2>
+        <p>Tall trees, soft light and a quiet trail through the green.</p>
+      </div>
+      <span class="number">03</span>
+    </article>
+
+    <article class="panel" tabindex="0" data-title="Neon City">
+      <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=80" alt="City at night">
+      <div class="content">
+        <span class="tag">Tokyo, Japan</span>
+        <h2>Neon City</h2>
+        <p>Lights, streets and energy — the city that never sleeps.</p>
+      </div>
+      <span class="number">04</span>
+    </article>
+
+    <article class="panel" tabindex="0" data-title="Sahara Dunes">
+      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=80" alt="Desert">
+      <div class="content">
+        <span class="tag">Sahara</span>
+        <h2>Sahara Dunes</h2>
+        <p>Golden waves of sand stretching as far as the eye can see.</p>
+      </div>
+      <span class="number">05</span>
+    </article>
+  </main>
+
+  <p class="hint">Tip: Hover on desktop &bull; Tap on mobile</p>
+
+  <footer>
+    <button id="howBtn">How it works ?</button>
+    <div class="explain" id="explain">
+      <p><b>HTML:</b> 5 panels inside .gallery</p>
+      <p><b>CSS:</b> All panels <code>flex: 1</code> &rarr; Active panel <code>flex: 5</code> + <code>transition: 0.6s</code></p>
+      <p><b>JS:</b> Click adds <code>.active</code> to one panel, removes it from others.</p>
+    </div>
+    <div class="brand-footer">
+      <div class="socials">
+        <a href="https://github.com/karthikcodingsolutions" target="_blank" rel="noopener" aria-label="GitHub" class="social-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://instagram.com/karthikcodingsolutions" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="https://youtube.com/@karthikcodingsolutions" target="_blank" rel="noopener" aria-label="YouTube" class="social-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.12-2.12C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.53A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.12c1.88.53 9.38.53 9.38.53s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/karthikcodingsolutions" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+        </a>
+        <a href="https://x.com/karthikcoding" target="_blank" rel="noopener" aria-label="X" class="social-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+        </a>
+      </div>
+      <p class="copyright">&copy; 2026 <b>KarthikCodingSolutions</b> &bull; All rights reserved.</p>
+      <p class="credit">Built with HTML &bull; CSS &bull; JS — Images from Unsplash (free stock)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
