@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Tooltip — Upgraded</title>
+  <meta name="description" content="Accessible, dependency-free custom tooltip demo with placement, variants, keyboard and touch support.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#">Karthik<span>CodingSolutions</span></a>
+      <ul class="nav-links">
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <ul class="social-links" aria-label="Social links">
+        <li><a href="#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+        <li><a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="hero">
+      <p class="eyebrow">Vanilla HTML • CSS • JS — No Bootstrap / jQuery</p>
+      <h1>Enhanced Tooltip Example</h1>
+      <p class="subtitle">Hover, focus, or tap a button. Tooltips auto-flip if they would overflow the screen, work with keyboard, and respect prefers-reduced-motion.</p>
+    </section>
+    <section class="demo-panel" aria-label="Tooltip demo">
+      <h2>Placements &amp; Variants</h2>
+      <div class="button-row">
+        <button type="button" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Tooltip on top</button>
+        <button type="button" class="btn btn-success" data-toggle="tooltip" data-placement="right" title="Tooltip on right — success style" data-tooltip-type="success">Tooltip on right (success)</button>
+        <button type="button" class="btn btn-danger" data-toggle="tooltip" data-placement="bottom" title="Tooltip on bottom — error style" data-tooltip-type="error">Tooltip on bottom (error)</button>
+        <button type="button" class="btn btn-info" data-toggle="tooltip" data-placement="left" title="Tooltip on left — info style" data-tooltip-type="info">Tooltip on left (info)</button>
+        <button type="button" class="btn btn-warning" data-toggle="tooltip" data-placement="auto" title="Auto placement: flips to fit the viewport">Tooltip auto placement</button>
+      </div>
+      <p class="hint">Tip: try resizing the window, tabbing with Tab, or tapping on mobile.</p>
+    </section>
+    <section class="features">
+      <article class="card"><span class="card-tag">Accessible</span><h3>Keyboard + Screen Readers</h3><p>Uses aria-describedby, focus / blur, and Escape to dismiss. Native title is removed to avoid double tooltips.</p></article>
+      <article class="card"><span class="card-tag">Smart</span><h3>Auto-flip Positioning</h3><p>Uses position: fixed + getBoundingClientRect() so tooltips stay correct on scroll and flip when near an edge.</p></article>
+      <article class="card"><span class="card-tag">Themed</span><h3>Variants &amp; Arrow</h3><p>data-tooltip-type changes colour. Arrow follows the placement automatically.</p></article>
+    </section>
+    <section class="usage">
+      <h2>How to use it</h2>
+      <pre><code>&lt;button data-toggle="tooltip" data-placement="top" data-tooltip-type="success" title="Hello!"&gt; Hover me &lt;/button&gt;</code></pre>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 KarthikCodingSolutions. All Rights Reserved.</p>
+    <ul class="social-links" aria-label="Social links in footer">
+      <li><a href="#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+      <li><a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+      <li><a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+    </ul>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KarthikCodingSolutions — Creative Studio. Web Development, UI/UX, Mobile Apps & Digital Marketing." />
+  <title>My Awesome Portfolio — KarthikCodingSolutions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="main-nav" id="mainNav">
+    <div class="container nav-inner">
+      <a href="#hero" class="site-logo">Karthik<span>Studio</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#casestudies">Case Studies</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero-section" id="hero">
+    <div class="overlay"></div>
+    <div class="hero-content container reveal">
+      <span class="hero-badge">✦ Creative Studio • Web • Design • Apps</span>
+      <h1>Welcome to Our<br/>Creative Studio</h1>
+      <h2>We craft stunning digital experiences that captivate and convert.</h2>
+      <div class="hero-buttons">
+        <a href="#work" class="btn btn-primary">View Our Work <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch <i class="fas fa-envelope"></i></a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50+</strong><span>Projects Done</span></div>
+        <div><strong>30+</strong><span>Happy Clients</span></div>
+        <div><strong>4.9★</strong><span>Average Rating</span></div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-down" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+  </section>
+
+  <!-- ============ ABOUT / WHAT WE DO ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <span class="eyebrow">What We Do</span>
+      <h1>Services That Grow Your Brand</h1>
+      <p class="section-description">We're passionate about bringing your ideas to life through thoughtful design and cutting-edge technology.</p>
+      <div class="grid-4-cols">
+        <div class="feature-box reveal"><i class="fas fa-laptop-code icon-large"></i><h4>Web Development</h4><p>Building responsive and robust websites using the latest web technologies.</p></div>
+        <div class="feature-box reveal"><i class="fas fa-palette icon-large"></i><h4>UI/UX Design</h4><p>Creating intuitive and beautiful user interfaces that users love.</p></div>
+        <div class="feature-box reveal"><i class="fas fa-mobile-alt icon-large"></i><h4>Mobile Apps</h4><p>Developing seamless mobile applications for iOS and Android platforms.</p></div>
+        <div class="feature-box reveal"><i class="fas fa-bullhorn icon-large"></i><h4>Digital Marketing</h4><p>Boosting your online presence and reaching your target audience effectively.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <span class="eyebrow">Portfolio</span>
+      <h1>Our Recent Work</h1>
+      <p class="section-description">Take a look at some of our proudest projects. Every project is a story waiting to be told.</p>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="marketing">Marketing</button>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid">
+        <article class="portfolio-item reveal" data-category="design"><img loading="lazy" src="https://picsum.photos/400/300?random=1" alt="Creative Branding project"><div class="portfolio-caption"><h3>Creative Branding</h3><p>Branding &amp; Identity Design</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+        <article class="portfolio-item reveal" data-category="web"><img loading="lazy" src="https://picsum.photos/400/300?random=2" alt="E-commerce Website project"><div class="portfolio-caption"><h3>E-commerce Website</h3><p>Web Development &amp; UX</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+        <article class="portfolio-item reveal" data-category="design"><img loading="lazy" src="https://picsum.photos/400/300?random=3" alt="Mobile App Design project"><div class="portfolio-caption"><h3>Mobile App Design</h3><p>UI/UX for Mobile</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+        <article class="portfolio-item reveal" data-category="marketing"><img loading="lazy" src="https://picsum.photos/400/300?random=4" alt="Digital Marketing Campaign"><div class="portfolio-caption"><h3>Digital Marketing Campaign</h3><p>Strategy &amp; Content</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+        <article class="portfolio-item reveal" data-category="web"><img loading="lazy" src="https://picsum.photos/400/300?random=5" alt="Responsive Landing Page"><div class="portfolio-caption"><h3>Responsive Landing Page</h3><p>Web Design &amp; Development</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+        <article class="portfolio-item reveal" data-category="design"><img loading="lazy" src="https://picsum.photos/400/300?random=6" alt="Interactive Prototype"><div class="portfolio-caption"><h3>Interactive Prototype</h3><p>User Experience Design</p><a href="#" class="view-project-btn">View Project <i class="fas fa-arrow-right"></i></a></div></article>
+      </div>
+      <button class="btn btn-portfolio" id="loadMoreBtn">Load More Work <i class="fas fa-plus"></i></button>
+    </div>
+  </section>
+
+  <!-- ============ CASE STUDIES ============ -->
+  <section class="section section-casestudies" id="casestudies">
+    <div class="container">
+      <span class="eyebrow light">Case Studies</span>
+      <h1>Detailed Case Studies</h1>
+      <p class="section-description">Dive deeper into our process, challenges, and successful outcomes.</p>
+      <div class="case-study-grid">
+        <article class="case-study-card reveal"><img loading="lazy" src="https://picsum.photos/400/250?random=case1" alt="Case Study 1"><span class="case-tag">Branding • +120% Leads</span><h3>Revamping a Tech Startup's Image</h3><p>How we helped a budding tech company establish a strong brand identity and market presence.</p><a href="#" class="read-more-btn">Read More <i class="fas fa-chevron-right"></i></a></article>
+        <article class="case-study-card reveal"><img loading="lazy" src="https://picsum.photos/400/250?random=case2" alt="Case Study 2"><span class="case-tag">SaaS • +68% Conversion</span><h3>Optimizing User Flow for a SaaS Platform</h3><p>A deep dive into improving conversion rates through strategic UI/UX enhancements.</p><a href="#" class="read-more-btn">Read More <i class="fas fa-chevron-right"></i></a></article>
+        <article class="case-study-card reveal"><img loading="lazy" src="https://picsum.photos/400/250?random=case3" alt="Case Study 3"><span class="case-tag">Mobile App • 50K Downloads</span><h3>Developing a Community Engagement App</h3><p>From concept to launch, building a mobile application that fosters vibrant online communities.</p><a href="#" class="read-more-btn">Read More <i class="fas fa-chevron-right"></i></a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section" id="team">
+    <div class="container">
+      <span class="eyebrow">Our People</span>
+      <h1>Meet Our Team</h1>
+      <p class="section-description">A dedicated group of creative professionals, passionate about innovation and collaboration.</p>
+      <div class="team-grid">
+        <article class="team-member reveal"><img loading="lazy" src="https://picsum.photos/200/200?random=person1" alt="Jane Doe"><h3>Jane Doe</h3><h4>Lead Designer</h4><p>Jane brings visions to life with her exceptional eye for aesthetics and user experience.</p><div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></article>
+        <article class="team-member reveal"><img loading="lazy" src="https://picsum.photos/200/200?random=person2" alt="John Smith"><h3>John Smith</h3><h4>Full Stack Developer</h4><p>John builds robust backends and elegant frontends, ensuring seamless functionality.</p><div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></article>
+        <article class="team-member reveal"><img loading="lazy" src="https://picsum.photos/200/200?random=person3" alt="Emily White"><h3>Emily White</h3><h4>Marketing Strategist</h4><p>Emily drives growth and engagement with her innovative and data-driven marketing approaches.</p><div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></article>
+        <article class="team-member reveal"><img loading="lazy" src="https://picsum.photos/200/200?random=person4" alt="David Green"><h3>David Green</h3><h4>Project Manager</h4><p>David ensures every project runs smoothly, on time, and within budget.</p><div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section section-testimonials" id="testimonials">
+    <div class="container">
+      <span class="eyebrow light">Testimonials</span>
+      <h1>What Our Clients Say</h1>
+      <div class="testimonial-carousel">
+        <div class="quotes-display">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <p class="quote-text" id="quoteText"></p>
+          <i class="fas fa-quote-right quote-icon"></i>
+        </div>
+        <p class="author-name" id="authorName"></p>
+        <div class="carousel-navigation">
+          <button class="carousel-arrow" id="prevTestimonial" aria-label="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-arrow" id="nextTestimonial" aria-label="Next testimonial"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Get in Touch</h1>
+      <p class="section-description">Have a project in mind or just want to say hello? Fill out the form below and we'll get back to you!</p>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="John Doe" required /></div>
+          <div class="form-group"><label for="email">Your Email</label><input type="email" id="email" name="email" placeholder="you@example.com" required /></div>
+        </div>
+        <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Project enquiry" required /></div>
+        <div class="form-group"><label for="message">Your Message</label><textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea></div>
+        <p class="form-success" id="formSuccess" hidden>✅ Thank you! Your message has been sent. We'll reply soon.</p>
+        <button type="submit" class="btn btn-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col"><h3>About Us</h3><p>We are a creative agency dedicated to crafting beautiful and functional digital solutions.</p><div class="footer-social"><a href="https://github.com/karthikcodingsolutions" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://instagram.com/karthikcodingsolutions" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://youtube.com/@karthikcodingsolutions" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="https://linkedin.com/in/karthikcodingsolutions" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div class="footer-col contact-info"><h3>Contact Info</h3><p><i class="fas fa-map-marker-alt"></i> ABC, 125-AD</p><p><i class="fas fa-phone"></i> 500-250-000</p><p><i class="fas fa-envelope"></i> info@yourdomain.com</p></div>
+        <div class="footer-col"><h3>Quick Links</h3><ul><li><a href="#about">About</a></li><li><a href="#work">Portfolio</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div class="footer-col"><h3>Newsletter</h3><p>Get design tips &amp; project updates monthly.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email" required aria-label="Email for newsletter" /><button type="submit">Join</button></form><p class="newsletter-msg" id="newsletterMsg" hidden>Thanks for joining! 🎉</p></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 My Awesome Portfolio. All rights reserved. Made with <i class="fas fa-heart"></i> by <b>KarthikCodingSolutions</b>.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

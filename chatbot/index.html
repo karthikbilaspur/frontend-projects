@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarthikCodingSolutions — AI Coding Chatbot | HTML, CSS & JavaScript</title>
+  <meta name="description" content="KarthikCodingSolutions AI Chatbot - Learn HTML, CSS & JavaScript, get code examples, project ideas and web development roadmaps." />
+  <meta name="keywords" content="KarthikCodingSolutions, chatbot, HTML, CSS, JavaScript, web development, coding" />
+  <meta name="author" content="KarthikCodingSolutions" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#6d28d9" />
+  <link rel="canonical" href="https://karthikcodingsolutions.com/chatbot" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KarthikCodingSolutions — AI Coding Chatbot" />
+  <meta property="og:description" content="Ask anything about HTML, CSS & JavaScript. Get code, roadmaps & project ideas." />
+  <meta property="og:site_name" content="KarthikCodingSolutions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KarthikCodingSolutions — AI Coding Chatbot" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="app">
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo">KC</div>
+        <div><h1>KarthikCodingSolutions <span class="badge">AI</span></h1><p><span class="dot">●</span> Online - HTML - CSS - JS Assistant</p></div>
+      </div>
+      <div class="header-actions">
+        <button id="metaBtn" class="pill-btn">Meta &amp; Tech</button>
+        <button id="themeBtn" class="pill-btn">Dark Mode</button>
+        <button id="clearBtn" class="pill-btn danger">Clear</button>
+      </div>
+    </header>
+    <main class="layout">
+      <section class="chat-card">
+        <div class="chat-top"><div class="bot-mini"><span>🤖</span><div><strong>Karthik Bot</strong><small>Typically replies instantly</small></div></div><span class="live">● LIVE</span></div>
+        <div id="quickChips" class="chips"><button>What is HTML?</button><button>CSS vs Tailwind?</button><button>Show JS example</button><button>Make a project idea</button><button>Roadmap for web dev</button></div>
+        <div id="chatBox" class="chat-box" role="log" aria-live="polite"></div>
+        <div class="composer">
+          <button id="emojiBtn" title="Emoji">😊</button>
+          <div id="emojiPicker" class="emoji-picker hidden">😀 😂 😍 🔥 💡 🚀 ✨ 👍 👏 🎉 💻 📚 ❓ ✅</div>
+          <textarea id="userInput" rows="1" placeholder="Ask about HTML, CSS, JavaScript... (Enter to send)" maxlength="1000"></textarea>
+          <span id="charCount">0 / 1000</span>
+          <button id="sendBtn" class="send">Send ➤</button>
+        </div>
+        <p class="hint">Enter = Send • Shift + Enter = New line • Chat is saved automatically</p>
+      </section>
+      <aside id="sidePanel" class="side">
+        <div class="card"><h3>About</h3><p><b>KarthikCodingSolutions</b> helps beginners to pro developers learn web development with practical projects, clean code &amp; real examples.</p><div class="stat-row"><div><b>100+</b><span>Projects</span></div><div><b>3</b><span>Core Tech</span></div><div><b>24/7</b><span>Bot</span></div></div></div>
+        <div class="card"><h3>Current Web Technologies</h3><ul class="tech"><li><b>HTML5</b><span>Semantic, ARIA, SEO Meta</span></li><li><b>CSS3</b><span>Grid, Flexbox, Variables</span></li><li><b>JavaScript ES2024</b><span>Modules, Fetch, LocalStorage</span></li><li><b>Responsive</b><span>Mobile-first, Dark Mode</span></li><li><b>PWA-Ready</b><span>Offline, Installable</span></li></ul></div>
+        <div class="card meta-card"><h3>Meta Information</h3><table><tr><td>Title</td><td>KarthikCodingSolutions — AI Chatbot</td></tr><tr><td>Author</td><td>KarthikCodingSolutions</td></tr><tr><td>Description</td><td>Learn HTML, CSS &amp; JS with chatbot</td></tr><tr><td>Keywords</td><td>HTML, CSS, JS, chatbot</td></tr><tr><td>Viewport</td><td>width=device-width, 1.0</td></tr><tr><td>Theme</td><td>#6d28d9</td></tr><tr><td>OG Type</td><td>website</td></tr><tr><td>Robots</td><td>index, follow</td></tr></table><button id="downloadBtn" class="full-btn">Download Chat</button></div>
+      </aside>
+    </main>
+    <footer><p>© 2026 <b>KarthikCodingSolutions</b>. All Rights Reserved.</p><p><a href="#">Privacy Policy</a> • <a href="#">Terms</a> • <a href="#">Contact</a> | Made with HTML, CSS &amp; JavaScript</p></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

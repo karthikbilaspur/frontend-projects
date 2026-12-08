@@ -1,0 +1,58 @@
+const FEATURES=[
+{emoji:"📋",title:"Personalized Fitness Plans",desc:"Custom workout plans tailored to your goals and fitness level."},
+{emoji:"👩‍🏫",title:"Virtual Fitness Coaching",desc:"Work out with certified trainers from the comfort of your own home."},
+{emoji:"👥",title:"Community Support",desc:"Connect with like-minded people and get support on your journey."},
+{emoji:"📈",title:"Progress Tracking",desc:"Log workouts, see totals, and celebrate your successes."},
+];
+const COACHES=[
+{emoji:"🏋️",name:"John Doe",specialty:"Weightlifting",rating:4.5,exp:"5 years",cert:"Certified Personal Trainer",bio:"Strength, muscle gain and safe lifting technique."},
+{emoji:"🧘",name:"Jane Smith",specialty:"Yoga",rating:4.8,exp:"8 years",cert:"Certified Yoga Instructor",bio:"Flexibility, breathwork and stress-relief yoga."},
+{emoji:"🥊",name:"Rohan Mehta",specialty:"Boxing",rating:4.7,exp:"7 years",cert:"Boxing Coach, Level 2",bio:"Footwork, pads and conditioning for all levels."},
+{emoji:"💪",name:"Sneha Rao",specialty:"Fat Loss",rating:4.9,exp:"6 years",cert:"Certified Personal Trainer + Nutrition",bio:"Fat loss, habit building and beginner-friendly training."},
+];
+const TESTIMONIALS=[
+{text:"I lost 8 kg in 3 months. The workout plan actually fit my schedule — 45 minutes, 4 days a week. No guesswork.",name:"Rachel Brown",rating:5},
+{text:"Jane's yoga classes fixed my back pain. I go from stiff to flexible in every session, and the community keeps me consistent.",name:"Michael Davis",rating:4.5},
+{text:"Booked a class in 30 seconds, trainer knew my goal before I arrived. Best gym experience I have had.",name:"Priya Nair",rating:5},
+];
+const PLANS={
+"weight-loss":{beginner:[["Brisk Walking","30 min cardio"],["Bodyweight Squats","3 sets x 10 reps"],["Push-ups (knees ok)","3 sets x 10 reps"]],intermediate:[["Jogging","30 min cardio"],["Dumbbell Lunges","3 sets x 10 reps"],["Incline Dumbbell Press","3 sets x 10 reps"]],advanced:[["Running","30 min cardio"],["Barbell Squats","3 sets x 10 reps"],["Bench Press","3 sets x 10 reps"]]},
+"muscle-gain":{beginner:[["Bodyweight Squats","3 sets x 10 reps"],["Push-ups","3 sets x 10 reps"],["Dumbbell Bicep Curls","3 sets x 10 reps"]],intermediate:[["Dumbbell Lunges","3 sets x 10 reps"],["Incline Dumbbell Press","3 sets x 10 reps"],["Barbell Rows","3 sets x 10 reps"]],advanced:[["Barbell Squats","3 sets x 10 reps"],["Bench Press","3 sets x 10 reps"],["Deadlifts","3 sets x 10 reps"]]},
+endurance:{beginner:[["Brisk Walking","20 min"],["Cycling","20 min"],["Bodyweight Circuit","10 min"]],intermediate:[["Jogging","30 min"],["Cycling","30 min"],["Swimming","20 min"]],advanced:[["Running","30 min"],["Cycling","30 min"],["Swimming","30 min"]]},
+};
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function load(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)); return v??def; }catch(e){ return def; } }
+function save(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+let bookings=load("fh-bookings",[]), workouts=load("fh-workouts",[]), posts=load("fh-posts",[{name:"Coach Jane",text:"Welcome! Share one small win from this week — consistency beats perfection.",date:new Date().toDateString()}]), subs=load("fh-subs",[]);
+document.getElementById("feature-list").innerHTML=FEATURES.map(f=>`<article class="feature"><div class="cover">${f.emoji}</div><h3>${f.title}</h3><p class="muted">${f.desc}</p></article>`).join("");
+function renderCoaches(){
+  const q=document.getElementById("coach-search").value.toLowerCase(), f=document.getElementById("coach-filter").value;
+  const list=COACHES.filter(c=>(f==="all"||c.specialty===f)&&(c.name+" "+c.specialty+" "+c.bio).toLowerCase().includes(q));
+  document.getElementById("coach-count").textContent=`${list.length} coach(es)`;
+  document.getElementById("coach-list").innerHTML=list.map((c,i)=>`<article class="coach"><div class="cover">${c.emoji}</div><span class="badge">${c.specialty}</span><h3>${esc(c.name)}</h3><p>${esc(c.bio)}</p><p>Rating: <span class="rating">${c.rating}/5</span></p><div class="coach-details" id="details-${i}" hidden><p>Experience: ${c.exp}</p><p>Certifications: ${c.cert}</p></div><div class="card-actions"><button class="btn btn-primary btn-small" data-details="${i}">View Details</button><button class="btn btn-ghost btn-small" data-book-coach="${c.name}">Book ${esc(c.name.split(" ")[0])}</button></div></article>`).join("")||"<p>No coaches match.</p>";
+  document.querySelectorAll("[data-details]").forEach(b=>b.onclick=()=>{ const d=document.getElementById("details-"+b.dataset.details); d.hidden=!d.hidden; b.textContent=d.hidden?"View Details":"Hide Details"; });
+  document.querySelectorAll("[data-book-coach]").forEach(b=>b.onclick=()=>{ document.getElementById("booking").scrollIntoView({behavior:"smooth"}); document.getElementById("booking-msg").textContent=`Coach ${b.dataset.bookCoach} selected — pick a date and time below.`; });
+}
+document.getElementById("coach-search").addEventListener("input",renderCoaches);
+document.getElementById("coach-filter").addEventListener("change",renderCoaches);
+let tIdx=0;
+function renderTestimonial(){ const t=TESTIMONIALS[tIdx]; document.getElementById("testimonial-card").innerHTML=`<p>“${t.text}”</p><p>Rating: <span class="rating">${t.rating}/5</span></p><p><strong>- ${t.name}</strong></p>`; document.getElementById("testimonial-dots").textContent=`${tIdx+1} / ${TESTIMONIALS.length}`; }
+document.getElementById("prev-testimonial").onclick=()=>{ tIdx=(tIdx-1+TESTIMONIALS.length)%TESTIMONIALS.length; renderTestimonial(); };
+document.getElementById("next-testimonial").onclick=()=>{ tIdx=(tIdx+1)%TESTIMONIALS.length; renderTestimonial(); };
+document.getElementById("workout-plan-form").addEventListener("submit",e=>{ e.preventDefault(); const goal=document.getElementById("fitness-goals").value, level=document.getElementById("current-fitness-level").value, time=Number(document.getElementById("available-workout-time").value); let ex=PLANS[goal][level]; if(time<30) ex=ex.slice(0,2); document.getElementById("workout-plan-output").innerHTML=`<h3>Your Workout Plan</h3><p>Goal: <strong>${goal}</strong> • Level: <strong>${level}</strong> • Time: <strong>${time} min</strong></p>${ex.map(x=>`<div class="plan-exercise"><strong>${x[0]}</strong> — ${x[1]}</div>`).join("")}<p class="muted small">Tip: warm up 5 min, cool down 5 min. Rest 60–90 sec between sets.</p>`; });
+function renderWorkouts(){ const total=workouts.reduce((s,w)=>s+w.duration,0); document.getElementById("progress-output").innerHTML=workouts.length?`<p><strong>${workouts.length} workouts logged • ${total} total minutes</strong></p>${workouts.slice().reverse().map(w=>`<div class="post-item">You logged a ${esc(w.type)} workout for ${w.duration} minutes on ${esc(w.date)}</div>`).join("")}`:`<p class="muted">No workouts logged yet. Log your first one above.</p>`; }
+document.getElementById("progress-form").addEventListener("submit",e=>{ e.preventDefault(); const w={type:document.getElementById("workout-type").value,duration:Number(document.getElementById("workout-duration").value),date:new Date().toLocaleDateString()}; workouts.push(w); save("fh-workouts",workouts); renderWorkouts(); document.getElementById("progress-msg").textContent=`Logged: ${w.type} for ${w.duration} minutes.`; e.target.reset(); });
+function renderPosts(){ document.getElementById("forum-posts").innerHTML=posts.slice().reverse().map(p=>`<div class="post-item"><p>${esc(p.text)}</p><p class="muted small">— ${esc(p.name)} • ${esc(p.date)}</p></div>`).join(""); }
+document.getElementById("forum-form").addEventListener("submit",e=>{ e.preventDefault(); const text=document.getElementById("forum-post-text").value.trim(); if(!text) return; posts.push({name:document.getElementById("forum-name").value.trim()||"Anonymous",text,date:new Date().toLocaleDateString()}); save("fh-posts",posts); renderPosts(); e.target.reset(); });
+function renderBookings(){ document.getElementById("booking-list").innerHTML=bookings.length?`<h3>Your Bookings</h3>${bookings.slice().reverse().map(b=>`<div class="booking-item"><strong>${esc(b.className)}</strong> — ${esc(b.date)} at ${esc(b.time)}<span class="muted small">${esc(b.name)} • ${esc(b.email)}</span></div>`).join("")}`:""; }
+document.getElementById("booking-form").addEventListener("submit",e=>{ e.preventDefault(); const b={name:document.getElementById("booking-name").value.trim(),email:document.getElementById("booking-email").value.trim(),date:document.getElementById("booking-date").value,time:document.getElementById("booking-time").value,className:document.getElementById("booking-class").value}; if(!b.name||!b.email||!b.date||!b.time){ document.getElementById("booking-msg").textContent="Please fill all booking fields."; return; } bookings.push(b); save("fh-bookings",bookings); renderBookings(); document.getElementById("booking-msg").textContent=`Booking successful! ${b.className} on ${b.date} at ${b.time}. See you there.`; e.target.reset(); });
+document.getElementById("join-btn").onclick=()=>document.getElementById("auth").scrollIntoView({behavior:"smooth"});
+document.getElementById("tab-register").onclick=()=>{ document.getElementById("register-form").hidden=false; document.getElementById("login-form").hidden=true; document.getElementById("tab-register").classList.add("active"); document.getElementById("tab-login").classList.remove("active"); };
+document.getElementById("tab-login").onclick=()=>{ document.getElementById("register-form").hidden=true; document.getElementById("login-form").hidden=false; document.getElementById("tab-register").classList.remove("active"); document.getElementById("tab-login").classList.add("active"); };
+document.getElementById("register-form").addEventListener("submit",e=>{ e.preventDefault(); const u=document.getElementById("reg-username").value.trim(); localStorage.setItem("fh-user",u); document.getElementById("auth-msg").textContent=`Welcome, ${u}! Demo account created (browser only).`; document.getElementById("auth-status").textContent=`Logged in as ${u}`; e.target.reset(); });
+document.getElementById("login-form").addEventListener("submit",e=>{ e.preventDefault(); const u=document.getElementById("login-username").value.trim(); document.getElementById("auth-msg").textContent=`Welcome back, ${u}! Demo login successful.`; document.getElementById("auth-status").textContent=`Logged in as ${u}`; e.target.reset(); });
+document.getElementById("subscribe-form").addEventListener("submit",e=>{ e.preventDefault(); const email=document.getElementById("subscribe-email").value.trim(); if(subs.includes(email)){ document.getElementById("subscribe-msg").textContent="You are already subscribed."; return; } subs.push(email); save("fh-subs",subs); document.getElementById("subscribe-msg").textContent=`Subscribed successfully! Welcome aboard.`; e.target.reset(); });
+document.getElementById("contact-form").addEventListener("submit",e=>{ e.preventDefault(); document.getElementById("contact-msg").textContent=`Thanks, ${document.getElementById("contact-name").value.trim()}! Your message was saved (demo). We will reply to ${document.getElementById("contact-email").value.trim()}.`; e.target.reset(); });
+document.getElementById("stats").innerHTML=`<div class="stat"><strong>2,400+</strong><span>members</span></div><div class="stat"><strong>40+</strong><span>weekly classes</span></div><div class="stat"><strong>4.8 ★</strong><span>average rating</span></div>`;
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCoaches(); renderTestimonial(); renderWorkouts(); renderPosts(); renderBookings();

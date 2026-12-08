@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KarthikCodingSolutions — Circle Animation | Level 3</title>
+<meta name="description" content="Enhanced circle animation by KarthikCodingSolutions. Orbiting circles, particles, physics, 3D, sound, trails, controls. HTML CSS JS.">
+<meta name="keywords" content="KarthikCodingSolutions, circle animation, canvas, HTML, CSS, JavaScript">
+<meta name="author" content="KarthikCodingSolutions">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<meta property="og:title" content="KarthikCodingSolutions — Circle Animation">
+<meta property="og:description" content="Orbiting circles with physics, 3D, particles & sound.">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">KC</div><div><strong>KarthikCodingSolutions</strong><span>Circle Animation • Level 3 Pro</span></div></div>
+  <div class="top-actions"><span class="fps" id="fps">60 FPS</span><button id="themeBtn" type="button">🌙 Dark</button></div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap">
+    <div class="stage-top"><h1>🌀 Circle Orbit</h1><p>Move mouse to attract • Click to burst • Drag slider to control</p></div>
+    <div id="stage" class="stage"><div id="circleContainer" class="circle-container"></div><canvas id="trailCanvas"></canvas><div id="centerLabel" class="center-label">KCS<br><span>100 Days • 100 Websites</span></div></div>
+    <div class="stage-bottom"><button id="burstBtn" type="button">💥 Burst</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Reset</button><button id="shuffleBtn" type="button">🎲 Shuffle Colors</button><span id="status">12 circles • 80 particles • 60 FPS</span></div>
+  </section>
+
+  <aside class="panel">
+    <h2>🎛️ Control Panel</h2>
+    <div class="field"><label>Speed <span id="speedVal">0.05</span></label><input type="range" id="speed" min="0" max="0.15" step="0.005" value="0.05"></div>
+    <div class="field"><label>Circle Count <span id="countVal">12</span></label><input type="range" id="count" min="4" max="24" step="1" value="12"></div>
+    <div class="field"><label>Orbit Size <span id="radiusVal">100%</span></label><input type="range" id="radius" min="50" max="140" step="5" value="100"></div>
+    <div class="field"><label>Direction</label><select id="direction"><option value="1">Clockwise</option><option value="-1">Counter-Clockwise</option><option value="mixed">Mixed (Half/Half)</option></select></div>
+    <div class="field"><label>Color Theme</label><select id="theme"><option value="rainbow">🌈 Rainbow</option><option value="neon">💜 Neon Purple</option><option value="ocean">🌊 Ocean</option><option value="sunset">🌅 Sunset</option></select></div>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="toggle-sound"><span>🔊 Sound (Web Audio)</span></label>
+      <label class="toggle"><input type="checkbox" id="toggle-3d"><span>🧊 3D Tilt</span></label>
+      <label class="toggle"><input type="checkbox" id="toggle-physics"><span>🍎 Physics / Gravity</span></label>
+      <label class="toggle"><input type="checkbox" id="toggle-trail" checked><span>✨ Trails</span></label>
+      <label class="toggle"><input type="checkbox" id="toggle-particles" checked><span>⭐ Particles</span></label>
+      <label class="toggle"><input type="checkbox" id="toggle-mouse" checked><span>🖱️ Mouse Attract</span></label>
+    </div>
+    <div class="presets"><p>Presets</p><button type="button" data-preset="calm">😌 Calm</button><button type="button" data-preset="party">🎉 Party</button><button type="button" data-preset="chaos">🌪️ Chaos</button></div>
+    <div class="tip">💡 <b>Tips:</b> Move mouse to speed up, click stage for burst, press <kbd>Space</kbd> to pause, <kbd>B</kbd> for burst.</div>
+  </aside>
+</main>
+<footer><p>© 2026 <b>KarthikCodingSolutions</b>. All Rights Reserved.</p><p>Made with HTML, CSS &amp; JavaScript • No libraries • 60 FPS Canvas + DOM</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

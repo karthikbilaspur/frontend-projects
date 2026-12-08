@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+<meta name="description" content="Seven-segment digital clock with alarm, 12/24h toggle and share buttons.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="clock-container">
+<h1 class="title">Digital Clock</h1>
+<p class="date" id="date" aria-live="polite"></p>
+<div class="clock" role="timer" aria-label="Current time">
+<div class="hours" aria-hidden="true"><div class="digit" data-digit></div><div class="digit" data-digit></div></div>
+<div class="colons colons-1" aria-hidden="true"><div class="colon"></div><div class="colon"></div></div>
+<div class="minutes" aria-hidden="true"><div class="digit" data-digit></div><div class="digit" data-digit></div></div>
+<div class="colons colons-2" aria-hidden="true"><div class="colon"></div><div class="colon"></div></div>
+<div class="seconds" aria-hidden="true"><div class="digit" data-digit></div><div class="digit" data-digit></div></div>
+</div>
+<p class="sr-only" id="time-text" aria-live="polite"></p>
+<div class="controls"><button id="toggle-format" type="button">Switch to 12-hour</button><button id="toggle-seconds" type="button">Hide seconds</button></div>
+<div class="social-sharing">
+<a href="#" class="facebook-share" title="Share on Facebook" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#" class="twitter-share" title="Share on X" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+<a href="#" class="whatsapp-share" title="Share on WhatsApp" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="#" class="linkedin-share" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+</div>
+<div class="alarm-container"><label for="alarm-time">Set Alarm Time:</label><input type="time" id="alarm-time" title="Set alarm time"><button id="set-alarm" type="button">Set Alarm</button><button id="clear-alarm" type="button">Clear</button></div>
+<p class="alarm-status" id="alarm-status">No alarm set.</p>
+<p class="hint">Tip: click anywhere once to enable alarm sound (browsers block autoplay).</p>
+</main>
+<footer class="site-footer">
+<p>© <span id="year">2026</span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p>
+<p class="footer-tag">Built with HTML, CSS &amp; JavaScript</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

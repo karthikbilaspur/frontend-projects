@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForgeFit Gym — Train Hard, Live Strong</title>
+<meta name="description" content="ForgeFit Gym: strength, cardio, yoga, boxing, personal training, memberships and class booking.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<a class="logo" href="#">🏋️ Forge<span>Fit</span></a>
+<nav class="nav" aria-label="Main navigation"><ul><li><a href="#programs" class="active">Programs</a></li><li><a href="#trainers">Trainers</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#tools">BMI Tool</a></li><li><a href="#join">Join</a></li></ul></nav>
+<a class="btn btn-primary btn-small" href="#join">Join Now</a>
+</div>
+<div class="hero">
+<p class="eyebrow">Open 5 AM – 11 PM • 7 days a week</p>
+<h1>Stronger Every<br>Single Day.</h1>
+<p class="hero-sub">Strength, cardio, boxing, yoga and personal coaching — all under one roof. Your first week is free.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#pricing">See Memberships</a><a class="btn btn-secondary" href="#programs">Explore Programs</a></div>
+<div class="stats" id="stats"></div>
+</div>
+</header>
+<main class="main">
+<section id="programs">
+<div class="section-head"><h2>Training Programs</h2><p id="result-count"></p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search programs… e.g. yoga, boxing" aria-label="Search programs"><select id="level-filter" aria-label="Filter by level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><select id="sort" aria-label="Sort programs"><option value="popular">Most popular</option><option value="calories">Highest calories / hr</option><option value="duration">Shortest class</option></select></div>
+<div class="grid" id="program-list"></div>
+</section>
+<section id="trainers"><h2>Meet Your Trainers</h2><div class="grid" id="trainer-list"></div></section>
+<section id="pricing">
+<div class="section-head"><h2>Membership Pricing</h2><div class="toggle"><button id="monthly-btn" class="active" type="button">Monthly</button><button id="yearly-btn" type="button">Yearly — save 20%</button></div></div>
+<div class="grid" id="plan-list"></div>
+<p class="muted small">All plans include free fitness assessment, locker access and 1 free trial class. No hidden fees.</p>
+</section>
+<section id="tools" class="card">
+<h2>BMI Calculator</h2><p class="muted">Enter your height and weight to estimate your Body Mass Index. This is a general guide, not medical advice.</p>
+<form id="bmi-form"><div class="form-row"><label>Height (cm) <input id="bmi-height" type="number" min="50" max="250" required placeholder="175"></label><label>Weight (kg) <input id="bmi-weight" type="number" min="20" max="300" required placeholder="70"></label></div><button class="btn btn-primary" type="submit">Calculate BMI</button><p class="form-msg" id="bmi-result"></p></form>
+</section>
+<section id="schedule" class="card">
+<h2>Today's Class Schedule</h2><p class="muted">Pick a class and book your spot — saved in your browser.</p>
+<div class="grid" id="class-list"></div><p class="form-msg" id="booking-msg"></p>
+</section>
+<section id="join" class="card">
+<h2>Join ForgeFit — Free 7-Day Trial</h2>
+<form id="join-form"><div class="form-row"><label>Full name <input id="j-name" required placeholder="Your name"></label><label>Phone / Email <input id="j-contact" required placeholder="98765 43210 / you@email.com"></label></div><div class="form-row"><label>Goal <select id="j-goal"><option>Lose weight</option><option>Build muscle</option><option>Improve fitness</option><option>Learn boxing</option><option>Flexibility / Yoga</option></select></label><label>Preferred plan <select id="j-plan"><option>Starter</option><option>Pro</option><option>Elite</option></select></label></div><button class="btn btn-primary" type="submit">Claim Free Trial</button><p class="form-msg" id="join-msg"></p></form>
+</section>
+<section id="faq" class="card"><h2>FAQ</h2><details open><summary>Do I need experience to join?</summary><p>No. Beginner programs and a free assessment help you start safely, whatever your level.</p></details><details><summary>Can I freeze my membership?</summary><p>Yes — pause for up to 2 months a year from your profile, or just ask at the front desk.</p></details><details><summary>Is the BMI tool accurate?</summary><p>It is a rough screening tool. Muscle mass, age and other factors matter — ask a trainer for a full assessment.</p></details></section>
+</main>
+<footer class="footer"><p>© <span id="year">2026</span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p><p class="footer-tag">ForgeFit Gym — Built with HTML, CSS &amp; JavaScript</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Silencer Game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><h1>Fruit Silencer</h1><p class="tagline">Slice fruits, dodge bombs, beat your best</p></header>
+<main class="wrap">
+<section class="hud">
+<div class="stat"><span>Score</span><strong id="score">0</strong></div>
+<div class="stat"><span>Best</span><strong id="best">0</strong></div>
+<div class="stat"><span>Combo</span><strong id="combo">x0</strong></div>
+<div class="stat"><span>Time</span><strong id="time">60</strong></div>
+<div class="stat"><span>Lives</span><strong id="lives">lives</strong></div>
+<div class="stat"><span>Power</span><strong id="power">-</strong></div>
+</section>
+<div class="game-area">
+<canvas id="gameCanvas" width="800" height="520"></canvas>
+<div class="overlay" id="difficultySelect"><h2>Select Difficulty</h2><p>Swipe across fruits to slice them. Dont slice bombs!</p><div class="btn-row"><button class="btn easy" id="easyBtn" type="button">Easy</button><button class="btn medium" id="mediumBtn" type="button">Medium</button><button class="btn hard" id="hardBtn" type="button">Hard</button></div></div>
+<div class="overlay" id="gameOver" hidden><h2>Game Over!</h2><p class="big">Score: <span id="finalScore">0</span></p><p id="newBest" class="new-best" hidden>New Best Score!</p><div class="btn-row"><button class="btn" id="playAgain" type="button">Play Again</button><button class="btn ghost" id="shareBtn" type="button">Share Your Score!</button></div></div>
+<div class="overlay" id="shareMenu" hidden><h2>Share Your Score!</h2><p>I scored <strong id="shareScore">0</strong> in Fruit Silencer!</p><div class="share-list"><button class="btn ghost" id="shareNearby" type="button">Share to Nearby</button><button class="btn ghost" id="shareEmail" type="button">Share via Email</button><button class="btn ghost" id="shareFacebook" type="button">Share on Facebook</button><button class="btn ghost" id="shareTwitter" type="button">Share on X</button><button class="btn ghost" id="shareWhatsApp" type="button">Share on WhatsApp</button></div><button class="btn" id="closeShare" type="button">Close</button></div>
+</div>
+<section class="howto"><h2>How to Play</h2><ol><li>Pick a difficulty, then drag across fruits to slice them.</li><li>Let 3 fruits fall = lose a life. Slice a bomb = lose a life.</li><li>Grab Double Points, Slow-Mo, +5 seconds power-ups.</li></ol></section>
+</main>
+<footer class="footer"><p>Copyright <span id="year">2026</span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p><p class="footer-tag">Fruit Silencer - Built with HTML, CSS and JavaScript</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

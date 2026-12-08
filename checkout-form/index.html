@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KarthikCodingSolutions — Secure Checkout</title>
+<meta name="description" content="Secure checkout by KarthikCodingSolutions. Order summary, promo code, card validation, Luhn check, formatting, demo mode.">
+<meta name="keywords" content="KarthikCodingSolutions, checkout, payment form, HTML, CSS, JavaScript">
+<meta name="author" content="KarthikCodingSolutions">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<meta property="og:title" content="KarthikCodingSolutions — Secure Checkout">
+<meta property="og:description" content="Secure checkout with card validation & order summary. Demo only — no real payments.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg"></div>
+<header class="topbar"><div class="brand"><div class="logo">KC</div><div><strong>KarthikCodingSolutions</strong><span>Secure Checkout • Level 3 Pro</span></div></div><div class="secure">🔒 256-bit SSL • Demo Mode</div><button id="themeBtn" type="button">🌙 Dark</button></header>
+
+<main class="layout">
+  <!-- FORM -->
+  <section class="card form-card">
+    <div class="steps"><span class="on">1 Contact</span><span class="on">2 Address</span><span class="on">3 Payment</span></div>
+    <div id="progress-bar"><div id="fill"></div></div><p class="progress-text" id="progressText">Step 1 of 3 — Contact</p>
+    <form id="checkout-form" novalidate autocomplete="on">
+      <div class="step active" id="step-1">
+        <h2 tabindex="-1" id="h1">1. Contact</h2>
+        <div class="field"><label for="name">Full Name *</label><input id="name" name="name" placeholder="Karthik Kumar" autocomplete="name" required><span class="error" id="name-error"></span></div>
+        <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><span class="error" id="email-error"></span></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"><span class="error" id="phone-error"></span></div>
+        <div class="actions"><span></span><button type="button" class="primary next">Next →</button></div>
+      </div>
+      <div class="step" id="step-2">
+        <h2 tabindex="-1" id="h2">2. Shipping Address</h2>
+        <div class="field"><label for="address">Address *</label><input id="address" name="address" placeholder="123 MG Road, Bengaluru" autocomplete="street-address" required><span class="error" id="address-error"></span></div>
+        <div class="grid2"><div class="field"><label for="city">City *</label><input id="city" name="city" placeholder="Bengaluru" autocomplete="address-level2" required><span class="error" id="city-error"></span></div>
+        <div class="field"><label for="state">State *</label><select id="state" name="state" required><option value="">Select state</option><option value="KA">Karnataka</option><option value="MH">Maharashtra</option><option value="DL">Delhi</option><option value="TN">Tamil Nadu</option><option value="CA">California</option><option value="NY">New York</option><option value="TX">Texas</option></select><span class="error" id="state-error"></span></div></div>
+        <div class="grid2"><div class="field"><label for="zip">ZIP / Pincode *</label><input id="zip" name="zip" placeholder="560001" inputmode="numeric" autocomplete="postal-code" required><span class="error" id="zip-error"></span></div>
+        <div class="field"><label for="country">Country</label><select id="country"><option>India</option><option>USA</option><option>UK</option><option>Other</option></select></div></div>
+        <label class="check"><input type="checkbox" id="sameBilling" checked> Billing address same as shipping</label>
+        <div class="actions"><button type="button" class="ghost prev">← Previous</button><button type="button" class="primary next">Next →</button></div>
+      </div>
+      <div class="step" id="step-3">
+        <h2 tabindex="-1" id="h3">3. Payment</h2>
+        <div class="pay-methods"><label class="pay active"><input type="radio" name="pay" value="card" checked> 💳 Card</label><label class="pay"><input type="radio" name="pay" value="upi"> 📱 UPI</label><label class="pay"><input type="radio" name="pay" value="cod"> 💵 COD</label></div>
+        <div id="cardFields">
+          <div class="field"><label for="card-number">Card Number * <span id="cardBrand" class="brand-tag"></span></label><div class="card-input"><input id="card-number" name="card-number" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" maxlength="19" required><span id="cardIcon">💳</span></div><span class="error" id="card-number-error"></span><small class="muted">Try demo: 4242 4242 4242 4242</small></div>
+          <div class="field"><label for="card-name">Name on Card *</label><input id="card-name" placeholder="KARTHIK KUMAR" autocomplete="cc-name" required><span class="error" id="card-name-error"></span></div>
+          <div class="grid2"><div class="field"><label for="expiration-date">Expiry MM/YY *</label><input id="expiration-date" placeholder="12/28" inputmode="numeric" autocomplete="cc-exp" maxlength="5" required><span class="error" id="expiration-date-error"></span></div>
+          <div class="field"><label for="cvv">CVV * <button type="button" id="cvvHelp" class="link">What is this?</button></label><input id="cvv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required><span class="error" id="cvv-error"></span></div></div>
+        </div>
+        <div id="upiFields" hidden><div class="field"><label for="upiId">UPI ID</label><input id="upiId" placeholder="name@okhdfcbank"></div></div>
+        <div id="codFields" hidden><p class="muted">Pay cash on delivery. Extra ₹49 COD fee applies.</p></div>
+        <label class="check"><input type="checkbox" id="agree" required> I agree to Terms &amp; Privacy Policy *</label><span class="error" id="agree-error"></span>
+        <div class="actions"><button type="button" class="ghost prev">← Previous</button><button type="submit" id="payBtn" class="primary success">🔒 Pay <span id="payTotal">₹1,199</span></button></div>
+        <div id="loading" class="loading" hidden><div class="spinner"></div><p>Processing payment securely... Do not refresh.</p></div>
+        <div id="successBox" class="success-box" hidden><div class="big">✅</div><h3>Payment Successful!</h3><p id="orderId"></p><div id="receipt" class="receipt"></div><button type="button" id="newOrder" class="ghost">Start New Order</button></div>
+      </div>
+    </form>
+    <div id="toast" class="toast" hidden></div>
+  </section>
+
+  <!-- SUMMARY -->
+  <aside class="card summary-card">
+    <h3>🧾 Order Summary</h3>
+    <div class="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' rx='10' fill='%238b5cf6'/%3E%3Ctext x='30' y='38' font-size='26' text-anchor='middle' fill='white'%3E💻%3C/text%3E%3C/svg%3E" alt=""><div><b>Web Dev Pro Course</b><small>HTML • CSS • JS • 100 Projects</small></div><span>₹999</span></div>
+    <div class="item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' rx='10' fill='%2306b6d4'/%3E%3Ctext x='30' y='38' font-size='26' text-anchor='middle' fill='white'%3E📦%3C/text%3E%3C/svg%3E" alt=""><div><b>Project Templates Pack</b><small>50 templates</small></div><span>₹199</span></div>
+    <div class="promo"><input id="promoInput" placeholder="Promo code — try KCS50"><button type="button" id="applyPromo">Apply</button></div><p id="promoMsg" class="promo-msg"></p>
+    <div class="totals"><div><span>Subtotal</span><span id="subtotal">₹1,198</span></div><div><span>Discount</span><span id="discount">− ₹0</span></div><div><span>Shipping</span><span id="shipping">Free</span></div><div><span>COD Fee</span><span id="codFee">₹0</span></div><hr><div class="total"><span>Total</span><span id="grandTotal">₹1,198</span></div></div>
+    <div class="trust"><span>🔒 SSL Secure</span><span>↩ 7-day Refund</span><span>✓ Instant Access</span></div>
+    <p class="muted small">⚠️ Demo only — do NOT enter real card details. No real payment is processed. Card is validated locally with Luhn check and never sent to a server.</p>
+  </aside>
+</main>
+<footer><p>© 2026 <b>KarthikCodingSolutions</b>. All Rights Reserved.</p><p><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Refund Policy</a> | Made with HTML, CSS &amp; JavaScript</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

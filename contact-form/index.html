@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KarthikCodingSolutions — Advanced Contact Form</title>
+<meta name="description" content="Advanced multi-step contact form by KarthikCodingSolutions. Dynamic fields, validation, file upload, drag & drop, dark mode, accessibility.">
+<meta name="keywords" content="KarthikCodingSolutions, contact form, HTML, CSS, JavaScript, multi-step form">
+<meta name="author" content="KarthikCodingSolutions">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<meta property="og:title" content="KarthikCodingSolutions — Advanced Contact Form">
+<meta property="og:description" content="Multi-step contact form with validation, file upload & dark mode.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg"></div>
+<header class="topbar">
+  <div class="brand"><div class="logo">KC</div><div><strong>KarthikCodingSolutions</strong><span>Advanced Contact Form • Level 3 Pro</span></div></div>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#contact" class="active">Contact</a></nav>
+  <div class="top-actions"><select id="language" aria-label="Language"><option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option></select><button id="themeBtn" type="button">🌙 Dark</button></div>
+</header>
+
+<main id="contact">
+  <section class="hero"><h1 data-i18n="heroTitle">Contact Us</h1><p data-i18n="heroSub">Tell us about your project. We reply within 24 hours.</p></section>
+
+  <section class="card">
+    <div class="steps-indicator" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Form progress">
+      <div class="step-dot active" data-step-dot="1"><span>1</span><label data-i18n="step1Label">General</label></div><div class="line"></div>
+      <div class="step-dot" data-step-dot="2"><span>2</span><label data-i18n="step2Label">Details</label></div><div class="line"></div>
+      <div class="step-dot" data-step-dot="3"><span>3</span><label data-i18n="step3Label">Message</label></div>
+    </div>
+    <div id="progress-bar"><div id="progress-bar-fill"></div></div><p id="progressText" class="progress-text">Step 1 of 3 — 33%</p>
+
+    <form id="contact-form" novalidate>
+      <!-- STEP 1 -->
+      <div class="step active" id="step-1">
+        <h2 tabindex="-1" id="step1Heading" data-i18n="step1Title">1. General Information</h2>
+        <div class="grid2">
+          <div class="field"><label for="name" data-i18n="name">Full Name *</label><input type="text" id="name" name="name" placeholder="Karthik Kumar" autocomplete="name" required><span class="error" id="name-error" role="alert"></span></div>
+          <div class="field"><label for="email" data-i18n="email">Email *</label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required><span class="error" id="email-error" role="alert"></span></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="phone" data-i18n="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel"><span class="error" id="phone-error" role="alert"></span></div>
+          <div class="field"><label for="subject" data-i18n="subject">Subject *</label><select id="subject" name="subject" required><option value="">— Select —</option><option value="Sales Inquiry">Sales Inquiry</option><option value="Support Request">Support Request</option><option value="General Inquiry">General Inquiry</option></select><span class="error" id="subject-error" role="alert"></span></div>
+        </div>
+        <!-- Honeypot anti-spam - humans never see this -->
+        <div class="honeypot" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="actions"><span></span><button type="button" id="next-step-1" class="primary" data-i18n="next">Next →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step-2">
+        <h2 tabindex="-1" id="step2Heading" data-i18n="step2Title">2. Additional Information</h2>
+        <p class="muted" id="dynamicHint">Fields change based on your Subject.</p>
+        <div id="dynamic-fields"></div>
+        <div class="field"><label for="priority" data-i18n="priority">Priority</label><select id="priority" name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+        <div class="actions"><button type="button" id="prev-step-1" class="ghost" data-i18n="prev">← Previous</button><button type="button" id="next-step-2" class="primary" data-i18n="next">Next →</button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step-3">
+        <h2 tabindex="-1" id="step3Heading" data-i18n="step3Title">3. Message & File</h2>
+        <div class="field"><label for="message" data-i18n="message">Message * <span id="charCount" class="count">0 / 500</span></label><textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell us about your project..." required></textarea><span class="error" id="message-error" role="alert"></span></div>
+        <div class="field"><label data-i18n="fileLabel">File Upload (JPG, PNG, PDF — max 5MB)</label>
+          <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload file"><p>📁 <b data-i18n="dropText">Drag & drop file here</b> <span data-i18n="orBrowse">or click to browse</span></p><small>JPG • PNG • PDF • 5MB max</small><input type="file" id="file-upload" name="file-upload" accept=".jpg,.jpeg,.png,.pdf" hidden></div>
+          <div id="file-preview"></div><span class="error" id="file-error" role="alert"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="agree" required> <span data-i18n="agree">I agree to be contacted about my inquiry *</span></label><span class="error" id="agree-error" role="alert"></span>
+        <p class="muted small">🛡️ Protected by honeypot anti-spam. No reCAPTCHA key needed for demo. For production, add Turnstile key in script.js.</p>
+        <div class="actions"><button type="button" id="prev-step-2" class="ghost" data-i18n="prev">← Previous</button><button type="submit" id="submit-form" class="primary success" data-i18n="submit">Send Message →</button></div>
+      </div>
+    </form>
+
+    <div id="thank-you-page" class="thanks" hidden>
+      <div class="big">✅</div><h2 data-i18n="thanksTitle">Thank you for contacting us!</h2><p data-i18n="thanksSub">We'll get back to you soon.</p>
+      <div id="summary" class="summary"></div>
+      <button type="button" id="sendAnother" class="ghost">Send Another Message</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="social"><h3>Follow Us</h3><div><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://x.com" target="_blank" rel="noopener">Twitter / X</a><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></div></section>
+</main>
+<footer><p>© 2026 <b>KarthikCodingSolutions</b>. All Rights Reserved.</p><p><a href="#">Privacy Policy</a> • <a href="#">Terms</a> • <a href="#">Contact</a> | Made with HTML, CSS &amp; JavaScript</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

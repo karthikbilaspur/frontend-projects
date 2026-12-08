@@ -1,0 +1,33 @@
+:root{--active-color:#efba1e;--background-color:#000;--font-family:Arial,sans-serif}
+*,*::after,*::before{padding:0;margin:0;box-sizing:border-box}
+body{background:var(--background-color);font-family:var(--font-family);display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;color:#fff;padding:1rem;gap:1.5rem}
+.clock-container{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center}
+.title{font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:.2em;text-transform:uppercase;color:var(--active-color)}
+.date{opacity:.7;font-size:1rem}
+.clock{display:flex;align-items:center;gap:1rem;max-width:min(92vw,72rem);width:100%;justify-content:center}
+.hours,.minutes,.seconds{display:flex;gap:.5rem}
+.digit{width:clamp(2.6rem,8vw,7rem);height:clamp(5rem,15vw,13rem);position:relative;flex-shrink:0}
+.segment{width:78%;height:10%;background:var(--active-color);opacity:.08;position:absolute;left:11%;border-radius:10rem;transition:opacity .3s,box-shadow .3s}
+.segment-1{top:0}
+.segment-2{top:7%;left:-19%;transform:rotate(90deg);transform-origin:center;width:78%}
+.segment-3{top:7%;left:41%;transform:rotate(90deg);transform-origin:center;width:78%}
+.segment-4{top:45%}
+.segment-5{top:52%;left:-19%;transform:rotate(90deg);transform-origin:center;width:78%}
+.segment-6{top:52%;left:41%;transform:rotate(90deg);transform-origin:center;width:78%}
+.segment-7{bottom:0}
+.active{opacity:1;box-shadow:0 0 18px var(--active-color)}
+.colons{display:flex;flex-direction:column;justify-content:space-around;height:clamp(4rem,10vw,8rem);transition:opacity .3s}
+.colon{width:clamp(.6rem,1.5vw,1.4rem);height:clamp(.6rem,1.5vw,1.4rem);background:var(--active-color);border-radius:50%;box-shadow:0 0 12px var(--active-color)}
+.controls{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.controls button,.alarm-container button{background:var(--active-color);color:#000;border:none;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer;border-radius:.5rem;font-weight:700}
+.controls button:hover,.alarm-container button:hover{background:#fff}
+.social-sharing{display:flex;gap:1.25rem}
+.social-sharing a{color:var(--active-color);font-size:1.6rem}
+.social-sharing a:hover{color:#fff}
+.alarm-container{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.alarm-container input{padding:.7rem;font-size:1rem;border-radius:.5rem;border:1px solid #333;background:#111;color:#fff}
+.alarm-status{opacity:.85;min-height:1.4em}
+.hint{opacity:.5;font-size:.85rem;max-width:32rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body.hide-seconds .seconds,body.hide-seconds .colons-2{display:none}
+@media(max-width:480px){.clock{gap:.4rem}.hours,.minutes,.seconds{gap:.25rem}}

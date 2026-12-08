@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch The Insect</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🪲 Catch The Insect</h1>
+  <p class="subtitle">Catch them fast. Don't let them escape!</p>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section id="start-screen" class="screen">
+    <h2>Choose Your Insect</h2>
+    <p class="hint">Pick one — it will be the insect you chase. Harder insects are smaller & faster.</p>
+    <div class="insect-grid" id="insect-grid"></div>
+
+    <div class="settings">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="easy">Easy — Slow & Big</option>
+        <option value="medium" selected>Medium — Balanced</option>
+        <option value="hard">Hard — Fast & Tiny</option>
+      </select>
+
+      <label for="game-time">Game Time</label>
+      <select id="game-time">
+        <option value="30">30 seconds</option>
+        <option value="45">45 seconds</option>
+        <option value="60" selected>60 seconds</option>
+      </select>
+
+      <label for="sound-toggle">Sound</label>
+      <select id="sound-toggle">
+        <option value="on" selected>On 🔊</option>
+        <option value="off">Off 🔇</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn primary big" id="start-btn">▶ Start Game</button>
+    <p class="hint">Tip: Click / tap the insect. +1 per catch. Miss = nothing. Combo = catch 3 in a row quickly for bonus!</p>
+    <div class="best-box">🏆 Best Score: <strong id="best-start">0</strong> &nbsp;|&nbsp; Best Combo: <strong id="best-combo-start">0</strong></div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-item">⏱ Time: <strong id="time-left">60</strong>s</div>
+      <div class="hud-item">🎯 Score: <strong id="score">0</strong></div>
+      <div class="hud-item">🔥 Combo: <strong id="combo">x0</strong></div>
+      <div class="hud-item">🐛 Caught: <strong id="caught">0</strong> / Missed: <strong id="missed">0</strong></div>
+      <div class="hud-actions">
+        <button type="button" class="btn small" id="pause-btn">⏸ Pause</button>
+        <button type="button" class="btn small danger" id="quit-btn">✕ Quit</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div id="time-bar"></div></div>
+    <div id="message" class="message" aria-live="polite"></div>
+
+    <div id="game-area" role="application" aria-label="Game area - click the insect to catch it">
+      <div id="insect" class="insect" hidden role="button" tabindex="0" aria-label="Catch the insect"></div>
+      <div id="float-score"></div>
+    </div>
+
+    <div class="controls-hint">Click the insect — or press <kbd>Space</kbd> when it's highlighted. <kbd>P</kbd> = Pause</div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section id="gameover-screen" class="screen" hidden>
+    <h2>⏰ Time's Up!</h2>
+    <div class="result-card">
+      <div class="big-score" id="final-score">0</div>
+      <p>Your Score</p>
+      <div class="stats-grid">
+        <div><span id="final-caught">0</span><label>Caught</label></div>
+        <div><span id="final-missed">0</span><label>Missed</label></div>
+        <div><span id="final-accuracy">0%</span><label>Accuracy</label></div>
+        <div><span id="final-best-combo">x0</span><label>Best Combo</label></div>
+      </div>
+      <p id="rank-text" class="rank"></p>
+      <p id="new-best" class="new-best" hidden>🎉 New Best Score!</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn primary" id="play-again-btn">🔁 Play Again</button>
+      <button type="button" class="btn" id="change-insect-btn">🦋 Change Insect</button>
+    </div>
+  </section>
+
+  <!-- PAUSE OVERLAY -->
+  <div id="pause-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2>⏸ Paused</h2>
+      <p>Take a breath. The insect is waiting…</p>
+      <div class="row">
+        <button type="button" class="btn primary" id="resume-btn">▶ Resume</button>
+        <button type="button" class="btn danger" id="quit-pause-btn">✕ Quit</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Catch The Insect. All rights reserved.</p>
+  <p>Developed by KarthikCodingSolutions</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenFunder — Fund Green Projects</title>
+<meta name="description" content="GreenFunder: crowdfund solar, reforestation, clean water and recycling projects.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#">🌱 Green<span>Funder</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#projects" class="active">Projects</a></li>
+        <li><a href="#create">Create Project</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button id="demo-login" class="btn btn-ghost" type="button">Demo Login</button>
+  </div>
+  <div class="hero">
+    <p class="eyebrow">Crowdfunding for the planet</p>
+    <h1>Fund the projects<br>that heal the Earth.</h1>
+    <p class="hero-sub">Back solar, reforestation, clean water and recycling projects — and watch your impact grow in real time.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#projects">Browse Projects</a><a class="btn btn-secondary" href="#create">Start a Project</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="toolbar" aria-label="Search and filter">
+    <input id="search" type="search" placeholder="Search projects… e.g. solar, mangrove" aria-label="Search projects">
+    <select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Solar</option><option>Reforestation</option><option>Clean Water</option><option>Recycling</option><option>Ocean</option></select>
+    <select id="sort" aria-label="Sort projects"><option value="new">Newest first</option><option value="raised">Most raised</option><option value="progress">Closest to goal</option><option value="goal-low">Lowest goal</option></select>
+    <button id="reset-demo" class="btn btn-ghost" type="button">Reset demo data</button>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><h2>Featured Green Projects</h2><p id="result-count"></p></div>
+    <div class="project-grid" id="project-list"></div>
+  </section>
+
+  <section id="create" class="card create-card">
+    <h2>Create a Project</h2>
+    <p class="muted">This demo saves to your browser (localStorage) — the original used <code>POST /projects</code> with a JWT token.</p>
+    <form id="create-form">
+      <label>Project title <input id="f-title" required placeholder="e.g. Rooftop Solar for 50 Homes"></label>
+      <label>Description <textarea id="f-desc" required rows="3" placeholder="What will this project do, and where?"></textarea></label>
+      <div class="form-row">
+        <label>Goal (USD) <input id="f-goal" type="number" min="1" required placeholder="5000"></label>
+        <label>Category <select id="f-category"><option>Solar</option><option>Reforestation</option><option>Clean Water</option><option>Recycling</option><option>Ocean</option></select></label>
+      </div>
+      <button class="btn btn-primary" type="submit">Create project</button>
+      <p class="form-msg" id="create-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="about" class="card"><h2>About GreenFunder</h2><p>GreenFunder connects people who care with verified-style green projects. Creators post a goal, backers donate, and every project shows raised vs goal, progress, and updates. In the full-stack version this was React + Express + MongoDB + PayPal. Here it runs fully offline as a front-end demo.</p></section>
+
+  <section id="faq" class="card"><h2>FAQ</h2><details open><summary>Is donating real here?</summary><p>No. This demo simulates checkout — no money moves and no PayPal call is made. Connect a real payment provider before going live.</p></details><details><summary>Where are projects stored?</summary><p>In your browser with localStorage. Refresh keeps them. “Reset demo data” restores the 6 starter projects.</p></details><details><summary>What was in the original code?</summary><p>React <code>App.js</code> (list + create + donate), Express <code>server.js</code> (auth, projects, donations, PayPal sandbox), Express <code>routes</code> (project details, profile, donation history, about/contact/FAQ), and a blue CSS theme. This build fixes its bugs and makes it runnable without a backend.</p></details></section>
+</main>
+
+<div class="modal-backdrop" id="donate-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <h2 id="modal-title">Donate</h2><p class="muted" id="modal-project"></p>
+    <div class="amounts"><button type="button" data-amt="10">$10</button><button type="button" data-amt="25">$25</button><button type="button" data-amt="50">$50</button><button type="button" data-amt="100">$100</button></div>
+    <label>Amount (USD) <input id="donate-amount" type="number" min="1" value="25"></label>
+    <label><input id="donate-recurring" type="checkbox"> Make this a monthly (recurring) donation</label>
+    <button class="btn btn-primary" id="confirm-donate" type="button">Confirm Donation</button>
+    <p class="form-msg" id="donate-msg"></p><p class="muted small">Demo only — no payment is processed.</p>
+  </div>
+</div>
+
+<footer class="footer"><p>© <span id="year">2026</span> <strong>KarthikCodingSolutions</strong>. All rights reserved.</p><p class="footer-tag">GreenFunder demo — Built with HTML, CSS &amp; JavaScript</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
