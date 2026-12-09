@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A polished, responsive Hangman word guessing game.">
+  <title>Hangman — Word Quest</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Word Quest home"><span class="brand-mark">W</span><span>WORD<span class="brand-accent">QUEST</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#game">Play</a><a href="#how-to-play">How to play</a><a href="#leaderboard">Leaderboard</a>
+      </nav>
+      <button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound">♪ <span>Sound off</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> THE DAILY BRAIN BREAK</div>
+        <h1>Guess the word.<br><span>Save the stick figure.</span></h1>
+        <p>Pick your letters carefully. Six wrong guesses and it's game over.</p>
+      </section>
+
+      <section class="game-layout" id="game" aria-label="Hangman game">
+        <article class="game-card">
+          <div class="game-toolbar">
+            <div><span class="section-kicker">YOUR CHALLENGE</span><h2 id="category-label">Everyday words</h2></div>
+            <div class="round-chip">ROUND <strong id="round-number">01</strong></div>
+          </div>
+
+          <div class="visual-stage">
+            <div class="mist mist-one"></div><div class="mist mist-two"></div>
+            <svg id="hangman-drawing" viewBox="0 0 260 230" role="img" aria-label="Hangman drawing: no mistakes yet">
+              <g class="scaffold" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M35 205 H225 M75 205 V22 H175 V48"/>
+              </g>
+              <g class="body-parts" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round">
+                <circle class="part head" cx="175" cy="68" r="20"/>
+                <path class="part torso" d="M175 88 V145"/>
+                <path class="part arm-left" d="M175 103 L145 128"/>
+                <path class="part arm-right" d="M175 103 L205 128"/>
+                <path class="part leg-left" d="M175 145 L148 180"/>
+                <path class="part leg-right" d="M175 145 L202 180"/>
+              </g>
+              <path class="rope" d="M175 22 V48" stroke="#f5b942" stroke-width="3" stroke-dasharray="4 5"/>
+            </svg>
+            <div class="mist-label" id="mistakes-label">0 / 6 mistakes</div>
+          </div>
+
+          <div class="word-area">
+            <div class="word-slots" id="word-slots" aria-label="Hidden word"></div>
+            <p class="game-message" id="game-message" aria-live="polite">Choose a letter to begin your quest.</p>
+          </div>
+
+          <div class="keyboard" id="keyboard" aria-label="Letter keyboard"></div>
+          <div class="game-actions">
+            <button class="btn btn-quiet" id="hint-button" type="button">✦ Use a hint <span id="hint-count">(2 left)</span></button>
+            <button class="btn btn-primary" id="new-game-button" type="button">New game <span aria-hidden="true">↻</span></button>
+          </div>
+        </article>
+
+        <aside class="side-column">
+          <section class="panel stats-panel">
+            <div class="panel-heading"><div><span class="section-kicker">YOUR PROGRESS</span><h3>At a glance</h3></div><span class="trophy">✦</span></div>
+            <div class="stats-grid">
+              <div class="stat"><span class="stat-icon">★</span><strong id="score-value">0</strong><small>Score</small></div>
+              <div class="stat"><span class="stat-icon">♥</span><strong id="lives-value">6</strong><small>Lives left</small></div>
+              <div class="stat"><span class="stat-icon">⌁</span><strong id="streak-value">0</strong><small>Win streak</small></div>
+            </div>
+            <div class="progress-meta"><span>Round progress</span><strong id="progress-text">0%</strong></div>
+            <div class="progress-track"><div id="progress-bar"></div></div>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="panel-heading"><div><span class="section-kicker">MAKE IT YOURS</span><h3>Game settings</h3></div><span class="settings-icon">⚙</span></div>
+            <label class="field-label" for="difficulty-select">Difficulty</label>
+            <select id="difficulty-select"><option value="easy">Easy · 6–7 letters max</option><option value="medium" selected>Medium · 8–9 letters max</option><option value="hard">Hard · 10+ letters</option></select>
+            <label class="field-label" for="category-select">Word category</label>
+            <select id="category-select"><option value="all">Surprise me</option><option value="nature">Nature</option><option value="food">Food</option><option value="places">Places</option><option value="science">Science</option><option value="technology">Technology</option></select>
+            <label class="field-label" for="timer-select">Round timer</label>
+            <select id="timer-select"><option value="0">No timer</option><option value="60">60 seconds</option><option value="30">30 seconds</option></select>
+            <div class="timer-display" id="timer-display" hidden><span>TIME LEFT</span><strong id="timer-value">60</strong></div>
+          </section>
+
+          <section class="panel leaderboard-panel" id="leaderboard">
+            <div class="panel-heading"><div><span class="section-kicker">TOP PLAYERS</span><h3>Local leaderboard</h3></div><span class="medal">🏆</span></div>
+            <ol id="leaderboard-list"><li class="empty-state">Win a round to earn your place.</li></ol>
+            <div class="name-entry"><label class="field-label" for="player-name">Your player name</label><input id="player-name" maxlength="16" value="Player 1" autocomplete="nickname"></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel how-panel" id="how-to-play">
+          <span class="section-kicker">THE RULES ARE SIMPLE</span><h3>How to play</h3>
+          <div class="steps">
+            <div class="step"><span>01</span><div><strong>Pick a letter</strong><p>Tap a key on screen or use your keyboard.</p></div></div>
+            <div class="step"><span>02</span><div><strong>Watch your misses</strong><p>Each wrong guess adds a part. You have six chances.</p></div></div>
+            <div class="step"><span>03</span><div><strong>Reveal the word</strong><p>Find every letter before the figure is complete.</p></div></div>
+          </div>
+        </article>
+        <article class="panel history-panel">
+          <div class="panel-heading"><div><span class="section-kicker">RECENT ACTIVITY</span><h3>Game history</h3></div><button class="text-button" id="clear-history" type="button">Clear</button></div>
+          <ul id="history-list"><li class="empty-state">Your completed rounds will appear here.</li></ul>
+        </article>
+      </section>
+    </main>
+    <footer><span class="brand small-brand"><span class="brand-mark">W</span> WORD<span class="brand-accent">QUEST</span></span><span>Built for curious minds. One word at a time.</span></footer>
+  </div>
+
+  <dialog id="result-dialog" class="result-dialog">
+    <div class="result-symbol" id="result-symbol">🎉</div><p class="section-kicker" id="result-kicker">QUEST COMPLETE</p>
+    <h2 id="result-title">You got it!</h2><p id="result-copy">The word was <strong id="result-word"></strong>.</p>
+    <div class="result-score"><span>ROUND SCORE</span><strong id="result-points">+0</strong></div>
+    <button class="btn btn-primary" id="play-again-button" type="button">Play another round ↗</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
