@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Pulse — News Website</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<div class="logo">Daily Pulse</div>
+<nav class="cats" id="cats">
+<button data-cat="all" class="active">All</button>
+<button data-cat="tech">Tech</button>
+<button data-cat="world">World</button>
+<button data-cat="sports">Sports</button>
+<button data-cat="business">Business</button>
+<button data-cat="science">Science</button>
+</nav>
+<div class="tools">
+<input id="search" type="search" placeholder="Search news...">
+<button id="theme">Dark</button>
+<button id="bookmarksBtn">Bookmarks (<span id="bmCount">0</span>)</button>
+</div>
+</header>
+<main>
+<section class="hero" id="hero"></section>
+<p class="meta" id="resultMeta"></p>
+<section class="grid" id="grid"></section>
+<section id="empty" class="empty" hidden>No articles found. Try another category or search.</section>
+</main>
+<dialog id="articleDialog"><article id="articleBody"></article><button id="closeDialog">Close</button></dialog>
+<footer><p>Daily Pulse — demo news site. Articles are sample data. Replace ARTICLES in script.js with a real API.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

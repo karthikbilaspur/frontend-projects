@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="login-container">
+    <form class="login-form" id="login-form" novalidate>
+      <h2>Login</h2>
+      <div class="input-group">
+        <input type="text" id="username" placeholder=" " autocomplete="username" required>
+        <label for="username">Username or Email</label>
+        <span class="error-message" id="username-error" aria-live="polite"></span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder=" " autocomplete="current-password" required>
+        <label for="password">Password</label>
+        <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">👁️</button>
+        <span class="error-message" id="password-error" aria-live="polite"></span>
+        <span class="password-strength" id="password-strength" aria-live="polite"></span>
+        <div class="strength-bar"><span id="strength-fill"></span></div>
+      </div>
+      <div class="captcha-box">
+        <p class="captcha-info">Please verify you're not a robot:</p>
+        <div class="captcha-row">
+          <div class="captcha-container" id="captcha-container"></div>
+          <button type="button" id="captcha-refresh" title="Refresh CAPTCHA">↻</button>
+        </div>
+        <div class="input-group">
+          <input type="text" id="captcha-input" placeholder=" " inputmode="numeric" autocomplete="off" required>
+          <label for="captcha-input">Enter CAPTCHA</label>
+        </div>
+        <span class="error-message" id="captcha-error" aria-live="polite"></span>
+      </div>
+      <div class="remember-me">
+        <input type="checkbox" id="remember-me">
+        <label for="remember-me">Remember Me</label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">Login</button>
+        <button type="reset" id="reset-btn">Reset</button>
+      </div>
+      <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
+      <p class="forgot-password">Forgot Password? <a href="#" id="forgot-password-link">Reset</a></p>
+    </form>
+    <div class="loading-overlay" id="loading-overlay" hidden><div class="loader"></div></div>
+    <div class="success-message" id="success-message" role="status" hidden>Login successful!</div>
+    <div class="error-message-global" id="error-message-global" role="alert"></div>
+  </main>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <h2 id="forgot-title">Forgot Password</h2>
+      <p>Enter your email address to reset your password:</p>
+      <input type="email" id="forgot-password-email" placeholder="you@example.com">
+      <span class="error-message" id="forgot-error"></span>
+      <div class="modal-actions">
+        <button id="forgot-password-submit">Submit</button>
+        <button id="forgot-password-cancel">Cancel</button>
+      </div>
+      <p class="success-message" id="forgot-success" hidden>Reset link sent! Check your inbox.</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

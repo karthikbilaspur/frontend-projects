@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;color:#333;font-family:system-ui,Arial,sans-serif}
+header{background:#f8a5c2;padding:48px 16px;text-align:center;color:#fff}
+header h1{font-size:clamp(28px,6vw,42px);letter-spacing:3px;margin:0}
+.subtitle{opacity:.95}
+.hero-actions{margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hero-actions select{padding:10px;border-radius:6px;border:none}
+#new-game-button{padding:12px 22px;border:1px solid #fff;background:#fff;color:#c44569;border-radius:6px;cursor:pointer;font-weight:700}
+#new-game-button:hover{background:#c44569;color:#fff}
+#game-container{max-width:900px;margin:0 auto;padding:32px 16px;text-align:center}
+#game-container.hidden{display:none}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:18px;font-weight:600;margin-bottom:20px}
+#game-board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:12px;perspective:1000px}
+.card{aspect-ratio:1;border:none;cursor:pointer;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.2);transform-style:preserve-3d;transition:transform .5s;position:relative;background:#71a8e3;font-size:clamp(28px,6vw,44px)}
+.card .front,.card .back{position:absolute;inset:0;display:grid;place-items:center;border-radius:10px;backface-visibility:hidden}
+.card .front{background:#fff;transform:rotateY(180deg)}
+.card .back{color:#fff}
+.card.flipped{transform:rotateY(180deg)}
+.card.matched{box-shadow:0 0 0 3px #4CAF50;cursor:default}
+.controls{display:flex;gap:12px;justify-content:center;margin:24px 0}
+.controls button,#replay-button{padding:12px 22px;border:none;border-radius:6px;cursor:pointer;font-weight:600;background:#4CAF50;color:#fff}
+.controls button:last-child{background:#333}
+#score-board{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.score{font-weight:600}
+#win-screen{background:rgba(33,33,147,.95);color:#fff;border-radius:12px;padding:32px;margin-top:20px}
+#win-screen[hidden]{display:none}
+@media(max-width:500px){#game-board{grid-template-columns:repeat(3,1fr)}}

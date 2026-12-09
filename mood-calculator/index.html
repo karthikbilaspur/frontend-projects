@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Calendar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="calendar-container">
+<div class="calendar-header">
+<button id="prev-month">Prev</button>
+<h2 id="month-year"></h2>
+<button id="next-month">Next</button>
+<button id="theme-toggle">Theme</button>
+</div>
+<div class="calendar" id="calendar"></div>
+<div class="mood-legend">
+<span class="legend happy">Happy</span>
+<span class="legend sad">Sad</span>
+<span class="legend neutral">Neutral</span>
+<span class="legend excited">Excited</span>
+<span class="legend tired">Tired</span>
+</div>
+<div class="selected-day" id="selected-day">Select a day to log your mood</div>
+<div class="mood-selector">
+<label><input type="radio" name="mood" value="happy"> Happy</label>
+<label><input type="radio" name="mood" value="sad"> Sad</label>
+<label><input type="radio" name="mood" value="neutral"> Neutral</label>
+<label><input type="radio" name="mood" value="excited"> Excited</label>
+<label><input type="radio" name="mood" value="tired"> Tired</label>
+<button id="clear-mood" type="button">Clear mood</button>
+</div>
+<div class="mood-notes">
+<textarea id="mood-note" placeholder="Add a note for the selected day..."></textarea>
+<button id="save-note">Save Note</button>
+<div id="note-display"></div>
+</div>
+<div class="mood-stats">
+<h2>Mood Statistics</h2>
+<p id="most-common-mood">Most common mood: -</p>
+<p id="mood-trend">Mood trend: -</p>
+<p id="mood-count">Days logged: 0</p>
+<div class="bars" id="mood-bars"></div>
+<button id="export-btn">Export JSON</button>
+<button id="clear-all-btn">Clear all data</button>
+</div>
+<div class="social-share"><button id="share-copy">Copy summary</button></div>
+</main>
+<footer><p>2026 Mood Calendar. Created by Karthik</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

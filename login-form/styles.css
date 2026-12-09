@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f0f0;margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-container{width:100%;max-width:360px;padding:28px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);position:relative}
+.login-form{display:flex;flex-direction:column}
+.login-form h2{text-align:center;margin:0 0 22px}
+.input-group{position:relative;margin-bottom:20px}
+.input-group input{width:100%;padding:12px 10px;border:none;border-bottom:2px solid #ccc;font-size:16px;background:transparent;outline:none}
+.input-group input:focus{border-bottom-color:#4CAF50}
+.input-group label{position:absolute;top:12px;left:10px;font-size:16px;color:#666;transition:.2s ease;pointer-events:none}
+.input-group input:focus~label,.input-group input:not(:placeholder-shown)~label{top:-10px;font-size:13px;color:#333;background:#fff;padding:0 4px}
+.error-message{font-size:12px;color:#f44336;display:block;min-height:16px;margin-top:4px}
+.password-toggle{position:absolute;top:8px;right:4px;cursor:pointer;background:none;border:none;font-size:18px}
+.password-strength{font-size:12px;color:#666;display:block}
+.strength-bar{height:4px;background:#eee;border-radius:4px;overflow:hidden;margin-top:4px}
+.strength-bar span{display:block;height:100%;width:0;transition:width .3s}
+.captcha-box{border:1px dashed #ddd;border-radius:8px;padding:12px;margin-bottom:16px}
+.captcha-info{margin:0 0 8px;font-size:14px}
+.captcha-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.captcha-container{font-size:24px;font-weight:bold;letter-spacing:6px;background:#f7f7f7;padding:8px 16px;border-radius:6px;user-select:none;flex:1;text-align:center}
+.captcha-row button{font-size:20px;cursor:pointer;border:1px solid #ddd;background:#fff;border-radius:6px;padding:6px 10px}
+.remember-me{margin-bottom:18px;font-size:14px}
+.form-actions{display:flex;gap:10px;margin-bottom:18px}
+.form-actions button{flex:1;padding:12px;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+button[type="submit"]{background:#4CAF50;color:#fff}
+button[type="submit"]:hover{background:#3e8e41}
+button[type="reset"]{background:#e0e0e0;color:#333}
+.signup,.forgot-password{text-align:center;margin:8px 0}
+.signup a,.forgot-password a{color:#4CAF50;text-decoration:none}
+.loading-overlay{position:absolute;inset:0;background:rgba(255,255,255,.85);display:grid;place-items:center;border-radius:12px}
+.loading-overlay[hidden]{display:none}
+.loader{border:6px solid #f3f3f3;border-top:6px solid #4CAF50;border-radius:50%;width:48px;height:48px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-message{font-size:16px;color:#4CAF50;text-align:center;margin-top:12px}
+.success-message[hidden]{display:none}
+.error-message-global{font-size:14px;color:#f44336;text-align:center;margin-top:12px;min-height:18px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
+.modal-backdrop[hidden]{display:none}
+.forgot-password-modal{background:#fff;padding:22px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);width:100%;max-width:360px}
+.forgot-password-modal input[type="email"]{width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:6px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions button{flex:1;padding:10px;border:none;border-radius:6px;cursor:pointer}
+#forgot-password-submit{background:#4CAF50;color:#fff}
+#forgot-password-cancel{background:#e0e0e0}

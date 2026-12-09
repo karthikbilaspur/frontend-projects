@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Password Generator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="password-generator">
+<h2>Advanced Password Generator</h2>
+<form id="password-form">
+<div class="form-group">
+<label for="password-length">Password Length: <span id="length-val">16</span></label>
+<input type="range" id="password-length" value="16" min="8" max="64">
+<input type="number" id="password-length-num" value="16" min="8" max="64">
+<span class="error-message" id="password-length-error"></span>
+</div>
+<div class="form-group"><label>Character Types:</label>
+<div class="checkbox-group">
+<label><input type="checkbox" id="uppercase" checked> Uppercase</label>
+<label><input type="checkbox" id="lowercase" checked> Lowercase</label>
+<label><input type="checkbox" id="numbers" checked> Numbers</label>
+<label><input type="checkbox" id="special" checked> Special</label>
+</div></div>
+<div class="form-group">
+<label for="special-characters">Custom Special Characters:</label>
+<input type="text" id="special-characters" value="!@#$%^&amp;*()_+-=[]{};:,.<>?">
+</div>
+<div class="form-group">
+<label><input type="checkbox" id="exclude-similar"> Exclude similar (1 I l, 0 O o)</label>
+<label><input type="checkbox" id="no-repeat"> No repeated characters</label>
+</div>
+<div class="form-group">
+<label for="password-count">Number of Passwords:</label>
+<input type="number" id="password-count" value="5" min="1" max="20">
+<span class="error-message" id="password-count-error"></span>
+</div>
+<div class="button-group">
+<button id="generate-password" type="submit">Generate Password</button>
+<button id="copy-password" type="button">Copy First</button>
+<button id="clear-history" type="button">Clear History</button>
+</div>
+<div class="output-box">
+<div id="password-output" aria-live="polite"></div>
+<button type="button" id="toggle-show">Show</button>
+</div>
+<div class="form-group">
+<label>Strength:</label>
+<progress id="password-strength" value="0" max="100"></progress>
+<span id="password-strength-text"></span>
+</div>
+<div class="form-group"><label>Entropy: <span id="password-entropy">-</span></label>
+<p class="hint" id="crack-time"></p></div>
+<div class="form-group"><label>Generated Passwords:</label><ul id="multiple-output"></ul></div>
+<div class="form-group"><label>History (this session only, not saved):</label><textarea id="password-history" readonly></textarea></div>
+<p class="warn">Never store real passwords here. History is cleared when you close the tab.</p>
+</form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

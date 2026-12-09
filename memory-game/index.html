@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="hero">
+    <h1>MEMORY CARD GAME</h1>
+    <p class="subtitle">Flip two cards. Match all 6 pairs. Chain matches for a multiplier.</p>
+    <div class="hero-actions">
+      <label>Difficulty:
+        <select id="difficulty">
+          <option value="6">Easy — 6 pairs</option>
+          <option value="8">Medium — 8 pairs</option>
+          <option value="12">Hard — 12 pairs</option>
+        </select>
+      </label>
+      <button id="new-game-button">New Game</button>
+    </div>
+  </header>
+
+  <main id="game-container" class="hidden">
+    <div class="stats">
+      <span id="timer">Time: 0s</span>
+      <span id="score">Score: 0</span>
+      <span id="score-multiplier">Multiplier: 1x</span>
+      <span id="high-score">High Score: <span id="high-score-value">0</span></span>
+      <span id="moves">Moves: 0</span>
+      <span id="pairs">Pairs: 0 / 6</span>
+    </div>
+
+    <div id="game-board" role="grid" aria-label="Memory game board"></div>
+
+    <div class="controls">
+      <button id="restart-button">Restart</button>
+      <button id="peek-button">Peek (1s)</button>
+    </div>
+
+    <section id="score-board">
+      <div class="score" id="low-score">Best Moves: N/A</div>
+      <div class="score" id="best-time">Best Time: N/A</div>
+      <div class="score" id="click-count">Total Flips: 0</div>
+    </section>
+
+    <div id="win-screen" hidden>
+      <h2>Congratulations! You won!</h2>
+      <p id="win-stats"></p>
+      <button id="replay-button">Play Again</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
