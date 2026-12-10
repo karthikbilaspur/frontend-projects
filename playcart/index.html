@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="PlayCart — play quick games, earn points, and shop a curated collection.">
+  <title>PlayCart — Play. Earn. Shop.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">🎮 A little play goes a long way — win games, earn PlayPoints, unlock perks.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="PlayCart home"><span class="brand-mark">P<span>+</span></span><span>play<span class="brand-accent">cart</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Discover</a><a href="#arena">Game arena</a><a href="#rewards">Rewards</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="wishlistJump" aria-label="Go to wishlist">♡ <span id="wishCount">0</span></button>
+      <button class="icon-button cart-trigger" id="cartJump" aria-label="Go to cart">Bag <span id="cartCount" class="count-pill">0</span></button>
+      <button class="profile-chip" id="profileButton" title="Edit your player name"><span class="avatar" id="avatarInitial">G</span><span id="playerNameLabel">Guest</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> YOUR NEW FAVORITE WAY TO SHOP</div>
+        <h1>Good finds.<br><em>Great plays.</em><br>Better rewards.</h1>
+        <p>Explore the drop, challenge the arena, and turn your wins into something worth taking home.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#shop">Explore the shop <span>↗</span></a><a class="text-link" href="#arena">Play a round <span>→</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>✦</span><span>◈</span><span>✿</span></div><span><strong>Play more, earn more.</strong><br>Every win adds to your wallet.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker sticker-top">LEVEL UP <b>↗</b></div>
+        <div class="hero-product product-headphones">🎧</div>
+        <div class="hero-product product-sneaker">👟</div>
+        <div class="hero-product product-game">🎮</div>
+        <div class="hero-score"><span class="score-icon">✦</span><span><small>YOUR NEXT REWARD</small><strong>Starts with one win</strong></span></div>
+        <div class="hero-sticker sticker-bottom">PLAY. EARN. REPEAT.</div>
+      </div>
+    </section>
+
+    <section class="stats-strip wrap" aria-label="Your PlayCart stats">
+      <div><span class="stat-icon">✦</span><span><strong id="walletPoints">0</strong><small>PlayPoints balance</small></span></div>
+      <div><span class="stat-icon">⚡</span><span><strong id="winStat">0</strong><small>Games won</small></span></div>
+      <div><span class="stat-icon">♧</span><span><strong id="orderStat">0</strong><small>Demo orders</small></span></div>
+      <div class="stats-note">Your play history stays on this device.</div>
+    </section>
+
+    <section class="section wrap" id="shop">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE GOOD STUFF</div><h2>Find your next <em>favorite.</em></h2><p>Curated picks for your everyday upgrades.</p></div>
+        <a class="text-link desktop-link" href="#shop">Browse the collection ↓</a>
+      </div>
+      <div class="shop-toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+        <div class="filter-group" id="categoryFilters" aria-label="Filter by category">
+          <button class="filter-chip active" data-category="All">All items</button>
+          <button class="filter-chip" data-category="Tech">Tech</button>
+          <button class="filter-chip" data-category="Style">Style</button>
+          <button class="filter-chip" data-category="Home">Home</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state hidden" id="emptyProducts">No matches yet. Try another search.</p>
+    </section>
+
+    <section class="arena-section" id="arena">
+      <div class="wrap arena-layout">
+        <div class="arena-intro"><div class="eyebrow light-eyebrow">THE PLAYGROUND</div><h2>Ready, set,<br><em>outsmart.</em></h2><p>Take on the PlayCart bot in Rock Paper Scissors. A win earns <strong>25 PlayPoints</strong>. Three wins in a row unlock a bonus.</p><div class="arena-perks"><span>✦ +25 points per win</span><span>⚡ +50 streak bonus</span></div></div>
+        <div class="game-card">
+          <div class="game-card-head"><div><span class="live-label"><i></i> BOT BATTLE</span><h3>Rock Paper Scissors</h3></div><span class="round-label" id="roundLabel">ROUND 01</span></div>
+          <div class="battle-stage">
+            <div class="fighter"><div class="fighter-orb player-orb" id="playerHand">?</div><span>YOU</span></div>
+            <div class="versus">VS</div>
+            <div class="fighter"><div class="fighter-orb bot-orb" id="botHand">🤖</div><span>PLAYBOT</span></div>
+          </div>
+          <div class="game-result" id="gameResult" aria-live="polite">Pick your move to start the round.</div>
+          <div class="move-buttons">
+            <button class="move-button" data-move="rock"><span>✊</span><small>ROCK</small></button>
+            <button class="move-button" data-move="paper"><span>✋</span><small>PAPER</small></button>
+            <button class="move-button" data-move="scissors"><span>✌️</span><small>SCISSORS</small></button>
+          </div>
+          <div class="game-footer"><span>W <b id="gameWins">0</b></span><span>L <b id="gameLosses">0</b></span><span>D <b id="gameDraws">0</b></span><button id="resetGame" class="reset-button">Reset stats ↻</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rewards-section wrap" id="rewards">
+      <div class="reward-card">
+        <div class="reward-copy"><div class="eyebrow">YOUR POINTS, YOUR PERKS</div><h2>Small wins.<br><em>Sweet rewards.</em></h2><p>Use PlayPoints at checkout to save on your next order. Your balance updates as you play and shop.</p><a class="button button-dark" href="#shop">Find something good <span>→</span></a></div>
+        <div class="reward-visual"><div class="coin coin-large">✦<small>PLAY</small></div><div class="coin coin-small">+25</div><div class="reward-ticket"><small>PLAYCART PERK</small><strong>100 pts = ₹10 OFF</strong><span>Redeem at checkout</span></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap lower-grid">
+      <div class="panel" id="wishlistPanel"><div class="panel-heading"><div><div class="eyebrow">SAVED FOR LATER</div><h3>Your wishlist <span id="wishlistHeadingCount">(0)</span></h3></div><span class="panel-symbol">♡</span></div><div id="wishlistItems" class="mini-list"><p class="muted">Tap the heart on a product to save it here.</p></div></div>
+      <div class="panel" id="cartPanel"><div class="panel-heading"><div><div class="eyebrow">ALMOST YOURS</div><h3>Your shopping bag <span id="cartHeadingCount">(0)</span></h3></div><span class="panel-symbol">⌑</span></div><div id="cartItems" class="mini-list"><p class="muted">Your bag is waiting for something good.</p></div><div class="cart-summary"><div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><div><span>Points discount</span><strong id="pointsDiscount">−₹0</strong></div><div class="total-line"><span>Total</span><strong id="cartTotal">₹0</strong></div><button id="checkoutButton" class="button button-primary full-button">Checkout <span>→</span></button><p class="fine-print">Demo checkout only. No payment is collected.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">P<span>+</span></span><span>play<span class="brand-accent">cart</span></span></a><p>Play a little. Find a lot. © <span id="year"></span> PlayCart.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+
+  <dialog id="profileDialog" class="modal"><form method="dialog" id="profileForm"><button class="modal-close" aria-label="Close">×</button><div class="eyebrow">MAKE IT YOURS</div><h2>What should we call you?</h2><p>Your name appears on your local player profile.</p><input id="nameInput" maxlength="18" placeholder="Your player name" required><button class="button button-primary full-button" value="save">Save profile</button></form></dialog>
+  <dialog id="checkoutDialog" class="modal"><form method="dialog" id="checkoutForm"><button class="modal-close" aria-label="Close">×</button><div class="eyebrow">DEMO CHECKOUT</div><h2>That’s a good choice.</h2><p id="checkoutMessage">Your order summary is ready.</p><label class="check-row"><input type="checkbox" id="usePoints" checked> Use available PlayPoints (100 points = ₹10)</label><div class="checkout-total" id="checkoutPreview"></div><button class="button button-primary full-button" value="place">Place demo order</button><p class="fine-print">This is a frontend demo. It does not process real payments or create a shipment.</p></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

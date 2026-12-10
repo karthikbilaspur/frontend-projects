@@ -1,74 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokedex</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokedex</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Pokedex</h1>
-    </header>
-    <main>
-        <section class="pokedex">
-            <div class="pokedex-screen">
-                <div class="pokemon-info">
-                    <h2 id="pokemon-name"></h2>
-                    <p id="pokemon-description"></p>
-                    <p id="pokemon-types"></p>
-                    <p id="pokemon-details"></p>
-                    <p id="pokemon-strengths"></p>
-                    <p id="pokemon-weaknesses"></p>
-                    <p id="pokemon-stats"></p>
-                    <p id="pokemon-abilities"></p>
-                    <p id="pokemon-evolution-chain"></p>
-                </div>
-                <img id="pokemon-image" src="" alt="Pokemon Image">
-            </div>
-            <div class="pokedex-controls">
-                <button id="previous-button">Previous</button>
-                <button id="next-button">Next</button>
-                <button id="random-button">Random</button>
-                <button id="compare-button">Compare</button>
-            </div>
-            <div class="pokedex-filter">
-                <select id="pokemon-filter">
-                    <option value="all">All</option>
-                    <option value="fire">Fire</option>
-                    <option value="water">Water</option>
-                    <option value="grass">Grass</option>
-                    <!-- Add more types here -->
-                </select>
-            </div>
-            <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Search for a Pokémon...">
-                <button id="search-button">Search</button>
-            </div>
-            <div id="compare-container" style="display: none;">
-                <h2>Compare Pokémon</h2>
-                <select id="compare-select-1"></select>
-                <select id="compare-select-2"></select>
-                <button id="compare-stats-button">Compare Stats</button>
-                <div id="compare-stats-result"></div>
-            </div>
-        </section>
-        <div class="poke-container" id="poke-container"></div>
-        <!-- Search bar -->
-<div class="search-bar">
-    <input type="text" id="search-input" placeholder="Search for a Pokémon...">
-    <button id="search-button">Search</button>
+<header><h1>Pokedex</h1><p>First 151 Pokemon — live from PokeAPI</p></header>
+<main>
+<section class="pokedex">
+<div class="pokedex-screen">
+<div class="pokemon-info">
+<h2 id="pokemon-name">Loading...</h2>
+<p id="pokemon-types"></p>
+<p id="pokemon-details"></p>
+<div id="pokemon-stats"></div>
 </div>
-
-<!-- User profile -->
-<div class="user-profile">
-    <h2>User Profile</h2>
-    <p>Username: <span id="username"></span></p>
-    <p>Pokémon Collection:</p>
-    <ul id="pokemon-collection"></ul>
+<img id="pokemon-image" src="" alt="Selected Pokemon">
 </div>
-    </main>
-    <script src="script.js"></script>
+<div class="pokedex-controls">
+<button id="previous-button">Previous</button>
+<button id="next-button">Next</button>
+<button id="random-button">Random</button>
+<button id="fav-button">Favorite</button>
+</div>
+<div class="toolbar">
+<select id="pokemon-filter" aria-label="Filter by type">
+<option value="all">All types</option>
+<option value="fire">Fire</option><option value="water">Water</option><option value="grass">Grass</option><option value="electric">Electric</option><option value="psychic">Psychic</option><option value="bug">Bug</option><option value="poison">Poison</option><option value="ground">Ground</option><option value="rock">Rock</option><option value="fairy">Fairy</option><option value="dragon">Dragon</option><option value="flying">Flying</option><option value="fighting">Fighting</option><option value="normal">Normal</option><option value="ice">Ice</option><option value="ghost">Ghost</option><option value="steel">Steel</option>
+<option value="favorites">Favorites only</option>
+</select>
+<input type="text" id="search-input" placeholder="Search for a Pokemon...">
+<button id="search-button">Search</button>
+<button id="clear-button">Clear</button>
+</div>
+<p id="status"></p>
+<p id="result-count"></p>
+</section>
+<section class="compare">
+<h2>Compare Pokemon</h2>
+<select id="compare-select-1"></select>
+<select id="compare-select-2"></select>
+<button id="compare-stats-button">Compare Stats</button>
+<div id="compare-stats-result"></div>
+</section>
+<div class="poke-container" id="poke-container"></div>
+</main>
+<script src="script.js"></script>
 </body>
 </html>

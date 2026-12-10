@@ -1,217 +1,74 @@
-const poke_container = document.getElementById('poke-container');
-const pokemon_count = 150;
-const colors = {
-    fire: '#FDDFDF',
-    grass: '#DEFDE0',
-    electric: '#FCF7DE',
-    water: '#DEF3FD',
-    ground: '#f4e7da',
-    rock: '#d5d5d4',
-    fairy: '#fceaff',
-    poison: '#98d7a5',
-    bug: '#f8d5a3',
-    dragon: '#97b3e6',
-    psychic: '#eaeda1',
-    flying: '#F5F5F5',
-    fighting: '#E6E0D4',
-    normal: '#F5F5F5'
-};
-
-let currentPokemonIndex = 0;
-let filteredPokemon = [];
-let pokemonData = [];
-
-// Fetch Pokémon data
-async function fetchPokemons() {
-    for (let i = 1; i <= pokemon_count; i++) {
-        await getPokemon(i);
+const container=document.getElementById('poke-container');
+const COLORS={fire:'#FDDFDF',grass:'#DEFDE0',electric:'#FCF7DE',water:'#DEF3FD',ground:'#f4e7da',rock:'#d5d5d4',fairy:'#fceaff',poison:'#c8f0c8',bug:'#f8d5a3',dragon:'#97b3e6',psychic:'#eaeda1',flying:'#F5F5F5',fighting:'#E6E0D4',normal:'#F5F5F5',ice:'#d0f0ff',ghost:'#d8c8ff',steel:'#d9d9d9'};
+let all=[], filtered=[], currentId=1;
+let favs=[]; try{ favs=JSON.parse(localStorage.getItem('pokedexFavs')||'[]'); }catch{ favs=[]; }
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function statMap(data){ const m={}; data.stats.forEach(s=>m[s.stat.name]=s.base_stat); return {hp:m.hp||0,attack:m.attack||0,defense:m.defense||0,'special-attack':m['special-attack']||0,'special-defense':m['special-defense']||0,speed:m.speed||0}; }
+async function fetchAll(){
+  document.getElementById('status').textContent='Loading Pokemon...';
+  try{
+    const listRes=await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+    const list=await listRes.json();
+    const chunk=(a,n)=>{let r=[];for(let i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r;};
+    for(const group of chunk(list.results,30)){
+      const batch=await Promise.all(group.map(async p=>{
+        const r=await fetch(p.url); const d=await r.json();
+        return {id:d.id,name:d.name,image:d.sprites.other['official-artwork'].front_default||d.sprites.front_default,types:d.types.map(t=>t.type.name),stats:statMap(d),height:d.height,weight:d.weight,abilities:d.abilities.map(a=>a.ability.name)};
+      }));
+      all.push(...batch); all.sort((a,b)=>a.id-b.id); render(); document.getElementById('status').textContent=`Loaded ${all.length} / 151...`;
     }
+    document.getElementById('status').textContent='Loaded all 151 Pokemon.';
+    populateCompare(); showDetails(1);
+  }catch(e){ document.getElementById('status').textContent='Failed to load from PokeAPI. Check your connection and refresh.'; }
 }
-
-async function getPokemon(id) {
-    const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
-    const res = await fetch(url);
-    const data = await res.json();
-    pokemonData.push({
-        id: data.id,
-        name: data.name,
-        imageUrl: data.sprites.front_default,
-        types: data.types.map(type => type.type.name),
-        stats: {
-            hp: data.stats[0].base_stat,
-            attack: data.stats[1].base_stat,
-            defense: data.stats[2].base_stat,
-            specialAttack: data.stats[3].base_stat,
-            specialDefense: data.stats[4].base_stat,
-            speed: data.stats[5].base_stat
-        }
-    });
-    createPokemonCard(data);
+function applyFilters(){
+  const type=document.getElementById('pokemon-filter').value;
+  const q=document.getElementById('search-input').value.trim().toLowerCase();
+  filtered=all.filter(p=>{
+    if(type==='favorites') return favs.includes(p.id);
+    if(type!=='all' && !p.types.includes(type)) return false;
+    if(q && !p.name.includes(q) && String(p.id)!==q) return false;
+    return true;
+  });
+  document.getElementById('result-count').textContent=`Showing ${filtered.length} of ${all.length}`;
+  render();
 }
-
-function createPokemonCard(pokemon) {
-    const pokemonEl = document.createElement('div');
-    pokemonEl.classList.add('pokemon');
-
-    const name = pokemon.name[0].toUpperCase() + pokemon.name.slice(1);
-    const id = pokemon.id.toString().padStart(3, '0');
-
-    const poke_types = pokemon.types;
-    const type = poke_types[0];
-    const color = colors[type] || '#F5F5F5';
-
-    pokemonEl.style.backgroundColor = color;
-
-    const pokemonInnerHTML = `
-    <div class="img-container">
-        <img src="${pokemon.sprites.front_default}" alt="${name}">
-    </div>
-    <div class="info">
-        <span class="number">#${id}</span>
-        <h3 class="name">${name}</h3>
-        <small class="type">Type: <span>${poke_types.join(', ')}</span> </small>
-    </div>
-    `
-
-
-    pokemonEl.addEventListener('click', () => {
-        displayPokemonDetails(pokemon);
-    });
-
-    
-    pokemonEl.innerHTML = pokemonInnerHTML
-
-    poke_container.appendChild(pokemonEl)
+function render(){
+  container.innerHTML=filtered.map(p=>{
+    const color=COLORS[p.types[0]]||'#F5F5F5';
+    return `<button class="pokemon" data-id="${p.id}" style="background:${color}"><div class="img-container"><img src="${p.image}" alt="${cap(p.name)}" loading="lazy"></div><div class="info"><span class="number">#${String(p.id).padStart(3,'0')}</span><h3>${cap(p.name)}</h3><small>Type: ${p.types.join(', ')}</small><span class="fav">${favs.includes(p.id)?'★':''}</span></div></button>`;
+  }).join('');
 }
-
-// Comparison feature
-document.getElementById('compare-button').addEventListener('click', () => {
-    const compareContainer = document.getElementById('compare-container');
-    compareContainer.style.display = 'block';
-
-    const compareSelect1 = document.getElementById('compare-select-1');
-    const compareSelect2 = document.getElementById('compare-select-2');
-
-    pokemonData.forEach((pokemon) => {
-        const option = document.createElement('option');
-        option.value = pokemon.id;
-        option.text = pokemon.name;
-        compareSelect1.appendChild(option);
-        compareSelect2.appendChild(option.cloneNode(true));
-    });
-
-    document.getElementById('compare-stats-button').addEventListener('click', () => {
-        const selectedPokemon1 = pokemonData.find((pokemon) => pokemon.id === parseInt(compareSelect1.value));
-        const selectedPokemon2 = pokemonData.find((pokemon) => pokemon.id === parseInt(compareSelect2.value));
-
-        const compareStatsResult = document.getElementById('compare-stats-result');
-        compareStatsResult.innerHTML = '';
-
-        const table = document.createElement('table');
-        const thead = document.createElement('thead');
-        const tbody = document.createElement('tbody');
-
-        const headerRow = document.createElement('tr');
-        const headerCell1 = document.createElement('th');
-        headerCell1.textContent = 'Stat';
-        const headerCell2 = document.createElement('th');
-        headerCell2.textContent = selectedPokemon1.name;
-        const headerCell3 = document.createElement('th');
-        headerCell3.textContent = selectedPokemon2.name;
-
-        headerRow.appendChild(headerCell1);
-        headerRow.appendChild(headerCell2);
-        headerRow.appendChild(headerCell3);
-        thead.appendChild(headerRow);
-
-        const stats = ['hp', 'attack', 'defense', 'specialAttack', 'specialDefense', 'speed'];
-        stats.forEach((stat) => {
-            const row = document.createElement('tr');
-            const cell1 = document.createElement('td');
-            cell1.textContent = stat;
-            const cell2 = document.createElement('td');
-            cell2.textContent = selectedPokemon1.stats[stat];
-            const cell3 = document.createElement('td');
-            cell3.textContent = selectedPokemon2.stats[stat];
-
-            row.appendChild(cell1);
-            row.appendChild(cell2);
-            row.appendChild(cell3);
-            tbody.appendChild(row);
-        });
-
-        table.appendChild(thead);
-        table.appendChild(tbody);
-        compareStatsResult.appendChild(table);
-    });
+function showDetails(id){
+  const p=all.find(x=>x.id===id); if(!p) return; currentId=id;
+  document.getElementById('pokemon-name').textContent=`#${String(p.id).padStart(3,'0')} ${cap(p.name)}`;
+  document.getElementById('pokemon-types').textContent='Type: '+p.types.join(', ');
+  document.getElementById('pokemon-details').textContent=`Height: ${p.height/10} m • Weight: ${p.weight/10} kg • Abilities: ${p.abilities.join(', ')}`;
+  document.getElementById('pokemon-image').src=p.image; document.getElementById('pokemon-image').alt=cap(p.name);
+  document.getElementById('pokemon-stats').innerHTML=Object.entries(p.stats).map(([k,v])=>`<div class="stat"><span>${k}</span><div class="bar"><span style="width:${Math.min(100,v)}%"></span></div><b>${v}</b></div>`).join('');
+  document.getElementById('fav-button').textContent=favs.includes(id)?'Unfavorite ★':'Favorite ☆';
+  document.querySelectorAll('.pokemon').forEach(el=>el.classList.toggle('selected', Number(el.dataset.id)===id));
+}
+container.addEventListener('click',e=>{ const b=e.target.closest('[data-id]'); if(b) showDetails(Number(b.dataset.id)); });
+document.getElementById('previous-button').addEventListener('click',()=>showDetails(currentId>1?currentId-1:151));
+document.getElementById('next-button').addEventListener('click',()=>showDetails(currentId<151?currentId+1:1));
+document.getElementById('random-button').addEventListener('click',()=>showDetails(Math.floor(Math.random()*151)+1));
+document.getElementById('fav-button').addEventListener('click',()=>{ favs=favs.includes(currentId)?favs.filter(x=>x!==currentId):[...favs,currentId]; localStorage.setItem('pokedexFavs',JSON.stringify(favs)); showDetails(currentId); applyFilters(); });
+document.getElementById('search-button').addEventListener('click',applyFilters);
+document.getElementById('search-input').addEventListener('input',applyFilters);
+document.getElementById('pokemon-filter').addEventListener('change',applyFilters);
+document.getElementById('clear-button').addEventListener('click',()=>{ document.getElementById('search-input').value=''; document.getElementById('pokemon-filter').value='all'; applyFilters(); });
+function populateCompare(){
+  const s1=document.getElementById('compare-select-1'), s2=document.getElementById('compare-select-2');
+  s1.innerHTML=''; s2.innerHTML='';
+  all.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=cap(p.name); s1.appendChild(o); s2.appendChild(o.cloneNode(true)); });
+  s2.value=4;
+}
+document.getElementById('compare-stats-button').addEventListener('click',()=>{
+  const a=all.find(p=>p.id===Number(document.getElementById('compare-select-1').value));
+  const b=all.find(p=>p.id===Number(document.getElementById('compare-select-2').value));
+  if(!a||!b) return;
+  const stats=Object.keys(a.stats);
+  document.getElementById('compare-stats-result').innerHTML=`<table><thead><tr><th>Stat</th><th>${cap(a.name)}</th><th>${cap(b.name)}</th><th>Winner</th></tr></thead><tbody>${stats.map(s=>`<tr><td>${s}</td><td class="${a.stats[s]>=b.stats[s]?'win':''}">${a.stats[s]}</td><td class="${b.stats[s]>a.stats[s]?'win':''}">${b.stats[s]}</td><td>${a.stats[s]===b.stats[s]?'Tie':a.stats[s]>b.stats[s]?cap(a.name):cap(b.name)}</td></tr>`).join('')}</tbody></table>`;
 });
-
-// Search functionality
-document.getElementById('search-button').addEventListener('click', () => {
-    const searchInput = document.getElementById('search-input').value.toLowerCase();
-    const pokemonList = document.querySelectorAll('.pokemon');
-    pokemonList.forEach((pokemon) => {
-        if (pokemon.querySelector('.name').textContent.toLowerCase().includes(searchInput)) {
-            pokemon.style.display = 'block';
-        } else {
-            pokemon.style.display = 'none';
-        }
-    });
-});
-
-// User profile
-const username = 'JohnDoe';
-document.getElementById('username').textContent = username;
-
-// Pokémon collection
-const pokemonCollection = [];
-pokemonData.forEach((pokemon) => {
-    const pokemonListItem = document.createElement('li');
-    pokemonListItem.textContent = pokemon.name;
-    document.getElementById('pokemon-collection').appendChild(pokemonListItem);
-});
-
-// Pokémon details
-function displayPokemonDetails(pokemon) {
-    const pokemonDetails = document.getElementById('pokemon-details');
-    pokemonDetails.innerHTML = `
-        <h2>${pokemon.name}</h2>
-        <p>Type: ${pokemon.types.map(type => type).join(', ')}</p>
-        <p>Stats:</p>
-        <ul>
-            <li>HP: ${pokemon.stats.hp}</li>
-            <li>Attack: ${pokemon.stats.attack}</li>
-            <li>Defense: ${pokemon.stats.defense}</li>
-            <li>Special Attack: ${pokemon.stats.specialAttack}</li>
-            <li>Special Defense: ${pokemon.stats.specialDefense}</li>
-            <li>Speed: ${pokemon.stats.speed}</li>
-        </ul>
-    `;
-}
-
-
-// Pokémon news
-const pokemonNews = [
-    {
-        title: 'New Pokémon Games Announced',
-        content: 'The latest Pokémon games, Pokémon Sword and Shield, have been announced for release on November 15, 2019.'
-    },
-    {
-        title: 'Pokémon Go Fest 2020',
-        content: 'Pokémon Go Fest 2020 will take place on July 25-26, 2020, in various locations around the world.'
-    }
-];
-
-function displayPokemonNews() {
-    const pokemonNewsList = document.getElementById('pokemon-news-list');
-    pokemonNews.forEach((news) => {
-        const newsListItem = document.createElement('li');
-        newsListItem.innerHTML = `
-            <h2>${news.title}</h2>
-            <p>${news.content}</p>
-        `;
-        pokemonNewsList.appendChild(newsListItem);
-    });
-}
-
-fetchPokemons();
+filtered=all; fetchAll();

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZone — Smart Fitness Coach | Train + Eat Smart</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <div class="nav-logo"><a href="#">Fit<span>Zone</span></a><small>SMART COACH</small></div>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="nav-links"><ul>
+      <li><a href="#home">Home</a></li><li><a href="#plan">My Plan</a></li><li><a href="#meals">Meals</a></li><li><a href="#classes">Classes</a></li><li><a href="#trainers">Trainers</a></li><li><a href="#membership">Membership</a></li><li><a href="#contact">Contact</a></li>
+    </ul></div>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <span class="badge"><i class="fa-solid fa-bolt"></i> TRAIN + EAT SMART</span>
+    <h1>Your Body. <em>Your Plan.</em><br>One Smart Coach.</h1>
+    <p>Pick your goal, pick your workout — get a full day of training + meals in seconds. Powered by real recipes from TheMealDB.</p>
+    <div class="hero-btns"><a href="#plan" class="btn btn-primary">Build My Plan <i class="fa-solid fa-arrow-right"></i></a><a href="#meals" class="btn btn-ghost">Explore Meals</a></div>
+    <div class="hero-stats"><div><b id="stat-meals">500+</b><span>Real Recipes</span></div><div><b>3 Goals</b><span>Lose • Gain • Stay Fit</span></div><div><b>100%</b><span>Free Plan</span></div></div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-top"><span>TODAY'S PICK</span><button id="hero-random" class="mini-btn"><i class="fa-solid fa-shuffle"></i> Shuffle</button></div>
+    <div id="hero-meal"><p class="muted">Loading a healthy pick...</p></div>
+  </div>
+</section>
+
+<section id="plan" class="section plan">
+  <div class="section-head"><span class="eyebrow">01 — SMART PLAN</span><h2>Build Your Day Plan</h2><p>Tell us your goal and we’ll build training + food for today.</p></div>
+  <div class="plan-grid">
+    <form id="plan-form" class="plan-form">
+      <label>Your Goal</label>
+      <div class="choice-row" id="goal-row">
+        <button type="button" data-goal="lose" class="choice active"><i class="fa-solid fa-fire"></i><b>Lose Weight</b><span>Light • High protein</span></button>
+        <button type="button" data-goal="gain" class="choice"><i class="fa-solid fa-dumbbell"></i><b>Gain Muscle</b><span>High protein • More fuel</span></button>
+        <button type="button" data-goal="fit" class="choice"><i class="fa-solid fa-heart-pulse"></i><b>Stay Fit</b><span>Balanced • Energy</span></button>
+      </div>
+      <div class="two">
+        <div><label for="diet">Diet Preference</label><select id="diet"><option value="any">Anything</option><option value="Vegetarian">Vegetarian</option><option value="Chicken">Chicken</option><option value="Beef">Beef</option><option value="Seafood">Seafood</option><option value="Lamb">Lamb</option></select></div>
+        <div><label for="workout">Today's Workout</label><select id="workout"><option value="CrossFit">CrossFit — High Intensity</option><option value="Yoga">Yoga — Flexibility</option><option value="Pilates">Pilates — Core</option><option value="Rest">Rest Day — Recovery</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="name">Your Name (optional)</label><input id="name" type="text" placeholder="e.g. Karthik"></div>
+        <div><label for="calories">Daily Target</label><select id="calories"><option value="1800">~1,800 kcal — Light</option><option value="2200" selected>~2,200 kcal — Balanced</option><option value="2800">~2,800 kcal — Muscle Gain</option></select></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Generate My Plan <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+      <p class="hint"><i class="fa-solid fa-circle-info"></i> Meals are fetched live from TheMealDB. No login needed.</p>
+    </form>
+    <div class="plan-result">
+      <div class="plan-result-head"><h3 id="plan-title">Your plan will appear here</h3><span id="plan-meta" class="pill">Ready</span></div>
+      <div id="plan-workout" class="workout-box"><i class="fa-solid fa-person-running"></i><div><b>Pick a goal to start</b><p>Your workout + breakfast, lunch & dinner will show here.</p></div></div>
+      <div id="plan-meals" class="plan-meals"></div>
+      <div id="plan-actions" class="plan-actions hidden"><button id="save-plan" class="btn btn-ghost"><i class="fa-solid fa-bookmark"></i> Save Plan</button><button id="print-plan" class="btn btn-ghost"><i class="fa-solid fa-print"></i> Print</button><button id="new-plan" class="btn btn-primary">New Plan <i class="fa-solid fa-rotate"></i></button></div>
+      <div id="saved-msg" class="saved-msg hidden">✓ Plan saved in this browser. Come back anytime!</div>
+    </div>
+  </div>
+</section>
+
+<section id="meals" class="section">
+  <div class="section-head"><span class="eyebrow">02 — MEAL GENERATOR</span><h2>Find a Meal You’ll Love</h2><p>Search by name, category, area or ingredient — then tap any meal for full recipe.</p></div>
+  <form id="search-form" class="search-bar">
+    <input type="text" id="search-input" placeholder="Search meals... e.g. Chicken, Pasta">
+    <select id="category-select"><option value="">All Categories</option><option>Beef</option><option>Chicken</option><option>Dessert</option><option>Lamb</option><option>Pork</option><option>Seafood</option><option>Starter</option><option>Vegetarian</option><option>Vegan</option></select>
+    <select id="area-select"><option value="">All Areas</option><option>American</option><option>British</option><option>Canadian</option><option>Chinese</option><option>Indian</option><option>Italian</option><option>Japanese</option><option>Mexican</option></select>
+    <input type="text" id="ingredient-input" placeholder="Ingredient... e.g. chicken_breast">
+    <button id="search-button" class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <div class="toolbar"><button id="get-meal" class="btn btn-ghost"><i class="fa-solid fa-dice"></i> Get Random Meal</button><span id="result-count" class="muted"></span><button id="clear-meals" class="link-btn">Clear</button></div>
+  <div id="meal-container" class="meal-grid"><p class="muted center">Try “Chicken” or hit <b>Get Random Meal</b> to start.</p></div>
+  <div id="meal-detail"></div>
+</section>
+
+<section id="classes" class="section alt">
+  <div class="section-head"><span class="eyebrow">03 — TRAINING</span><h2>Our Classes</h2></div>
+  <div class="cards">
+    <article class="card"><div class="card-icon">🧘</div><h3>Yoga</h3><p>Improve flexibility, balance, and strength. Perfect for recovery + stay-fit days.</p><span class="tag">45 min • All levels</span><button class="link-btn" data-pick-workout="Yoga">Use in my plan →</button></article>
+    <article class="card"><div class="card-icon">🎯</div><h3>Pilates</h3><p>Core strength, body control, and flexibility. Great for posture and injury prevention.</p><span class="tag">50 min • Core focus</span><button class="link-btn" data-pick-workout="Pilates">Use in my plan →</button></article>
+    <article class="card"><div class="card-icon">🔥</div><h3>CrossFit</h3><p>High-intensity, functional, and varied. Best paired with high-protein meals.</p><span class="tag">60 min • High intensity</span><button class="link-btn" data-pick-workout="CrossFit">Use in my plan →</button></article>
+  </div>
+</section>
+
+<section id="trainers" class="section">
+  <div class="section-head"><span class="eyebrow">04 — COACHES</span><h2>Meet Our Trainers</h2></div>
+  <div class="cards">
+    <article class="card trainer"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe"><h3>John Doe</h3><p>Certified Personal Trainer • Muscle Gain</p></article>
+    <article class="card trainer"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith"><h3>Jane Smith</h3><p>Group Fitness Instructor • Yoga & Pilates</p></article>
+    <article class="card trainer"><img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Bob Johnson"><h3>Bob Johnson</h3><p>CrossFit Coach • Fat Loss</p></article>
+  </div>
+</section>
+
+<section id="membership" class="section alt">
+  <div class="section-head"><span class="eyebrow">05 — MEMBERSHIP</span><h2>Membership Plans</h2></div>
+  <div class="cards">
+    <article class="card price"><h3>Basic</h3><p class="price-num">$50<span>/month</span></p><ul><li>Access to all classes</li><li>Use of gym facilities</li><li>Random meal generator</li></ul><button class="btn btn-ghost" data-plan="Basic">Choose Basic</button></article>
+    <article class="card price featured"><span class="featured-badge">MOST POPULAR</span><h3>Premium</h3><p class="price-num">$100<span>/month</span></p><ul><li>Everything in Basic</li><li>Personal training sessions</li><li>Smart Fitness Coach — full day plans</li><li>Saved plans + priority support</li></ul><button class="btn btn-primary" data-plan="Premium">Choose Premium</button></article>
+  </div>
+  <p id="plan-chosen" class="center muted"></p>
+</section>
+
+<section id="contact" class="section">
+  <div class="section-head"><span class="eyebrow">06 — CONTACT</span><h2>Get in Touch</h2></div>
+  <form id="contact-form" class="contact-form"><input type="text" id="name2" placeholder="Name"><input type="email" id="email" placeholder="Email"><textarea id="message" placeholder="Message — e.g. I want a muscle-gain plan"></textarea><button class="btn btn-primary" type="submit">Send Message</button><p id="contact-msg" class="muted"></p></form>
+</section>
+</main>
+
+<footer class="footer"><div class="footer-grid"><div><h3>FitZone <span>Smart Coach</span></h3><p>Train smart. Eat smart. Live your best life.</p></div><div><h4>Contact</h4><p>Phone: 555-555-5555<br>Email: info@fitzone.com</p></div><div><h4>Follow</h4><p><i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-x-twitter"></i></p></div></div><p class="copy">© 2026 FitZone — Smart Fitness Coach • Created with ♥ by Karthik • Recipes via TheMealDB</p></footer>
+<button class="floating-btn" id="to-top">↑ Top</button>
+<script src="script.js"></script>
+</body>
+</html>

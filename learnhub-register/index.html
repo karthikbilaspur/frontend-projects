@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container py-5 text-center">
+    <h1>LearnHub</h1>
+    <p class="text-muted">Learn something new every day.</p>
+    <button class="btn btn-primary" id="register-btn" type="button">Register Now</button>
+  </main>
+
+  <!-- Popup registration form -->
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
+    <div class="popup-content">
+      <div class="popup-header">
+        <h2 id="popup-title">Register Now</h2>
+        <button class="popup-close" id="close-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="register-form" novalidate>
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" autocomplete="name" required minlength="2">
+          <div class="invalid-feedback">Please enter a valid name (at least 2 characters).</div>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" autocomplete="email" required>
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="tel" class="form-control" id="phone" autocomplete="tel" inputmode="tel"
+                 placeholder="9876543210" pattern="[0-9+ -]{10,15}" required>
+          <div class="invalid-feedback">Please enter a valid phone number (10-15 digits).</div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" autocomplete="new-password" required minlength="8">
+          <div class="invalid-feedback">Use 8+ characters with lowercase, uppercase, number and symbol.</div>
+          <div class="password-strength" aria-hidden="true"><span id="strength-bar"></span></div>
+          <small id="strength-text" class="text-muted"></small>
+        </div>
+        <div class="mb-3">
+          <label for="confirm-password" class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" id="confirm-password" autocomplete="new-password" required>
+          <div class="invalid-feedback">Passwords do not match.</div>
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="terms" required>
+          <label class="form-check-label" for="terms">I agree to the <a href="#">Terms and Conditions</a></label>
+          <div class="invalid-feedback">Please agree to the terms and conditions.</div>
+        </div>
+        <button class="btn btn-primary w-100" id="submit-btn" type="submit">Register</button>
+        <div class="loading-animation" id="loading" hidden>Registering...</div>
+        <div class="success-message" id="success" role="status" hidden>Registration successful!</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

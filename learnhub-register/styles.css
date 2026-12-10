@@ -1,0 +1,26 @@
+.popup {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 1050;
+}
+.popup[hidden] { display: none !important; }
+
+.popup-content {
+  background: #fff; padding: 20px; border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,.2);
+  width: 500px; max-width: 100%;
+  max-height: 90vh; overflow-y: auto;
+}
+.popup-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.popup-close { background: none; border: none; font-size: 28px; line-height: 1; cursor: pointer; }
+.popup-close:hover { color: #888; }
+
+.password-strength { height: 6px; width: 100%; background: #e9ecef; border-radius: 5px; overflow: hidden; margin-top: 8px; }
+.password-strength span { display: block; height: 100%; width: 0; transition: width .2s; }
+.password-strength span.bad { background: #dc3545; }
+.password-strength span.medium { background: #ffc107; }
+.password-strength span.good { background: #198754; }
+
+.loading-animation { color: #666; font-size: 16px; margin-top: 12px; text-align: center; }
+.success-message { color: #198754; font-size: 16px; margin-top: 12px; text-align: center; }
