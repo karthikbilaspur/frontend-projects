@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial,sans-serif;background:#f3ede3;color:#222;margin:0}
+header{background:#1f1a17;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}.logo{font-size:42px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.75}.badge{border:1px solid #ffffff33;padding:8px 12px;border-radius:999px;font-size:13px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;max-width:1240px;margin:0 auto}
+.card{background:#fff;padding:20px;border:1px solid #e6ddd0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.card-head{display:flex;justify-content:space-between;align-items:center}.card-head h2{margin:0}.status{background:#fff3d6;border:1px solid #f0d48a;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}.status.on{background:#d9f7d9;border-color:#8fd68f}
+.hint{color:#666;margin:8px 0 14px}.stations{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.station{border:1px solid #ddd;background:#fafafa;padding:9px 12px;border-radius:999px;cursor:pointer;font-weight:600}.station.active{background:#222;color:#fff;border-color:#222}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.btn{border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;background:#222;color:#fff}.btn.ghost{background:#eee;color:#222}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.primary{background:#c2410c}
+.volume-row{display:flex;align-items:center;gap:10px;margin:10px 0}.volume-slider{flex:1;accent-color:#c2410c}.now-playing{font-weight:700}
+.visualizer,.photo-preview{width:100%;height:auto;border:1px solid #e5ddd0;border-radius:12px;background:#111;display:block}
+.video-wrap{position:relative;border-radius:12px;overflow:hidden;background:#111;margin-bottom:14px}.camera-feed{width:100%;height:auto;display:block}.video-empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#ccc;padding:20px}
+.photo-msg{color:#666}.social-media-sharing{display:flex;flex-wrap:wrap;gap:10px}.download-btn{background:#166534}.note{font-size:13px;color:#777;background:#faf6ef;padding:10px;border-radius:10px}.error{color:#b91c1c;font-weight:600;min-height:1.2em}
+footer{text-align:center;padding:0 20px 28px;color:#888}
+@media(max-width:900px){main{grid-template-columns:1fr}}

@@ -1,0 +1,14 @@
+/* Timer Studio */
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(to bottom right,#ff69b4,#ffe6cc);background-attachment:fixed;min-height:100vh}
+.topbar{background:#111;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab-btn{background:#222;color:#fff;border:1px solid #333;padding:9px 14px;border-radius:999px;cursor:pointer}.tab-btn.active{background:#4CAF50}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 90px}.tab-panel{display:none}.tab-panel.active{display:block}
+.card{background:rgba(255,255,255,.92);padding:24px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.timer-container{text-align:center}#timer-display{font-size:64px;margin:10px 0}.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}.row.center{justify-content:center}
+input{padding:11px;border:1px solid #ccc;border-radius:8px;min-width:220px}.btn{padding:10px 20px;border:none;border-radius:8px;background:#4CAF50;color:#fff;cursor:pointer;font-weight:bold}.btn.ghost{background:#eee;color:#222}.btn:disabled{opacity:.5}
+.hint{color:#555}.center{text-align:center}#lap-list{list-style:none;max-width:420px;margin:16px auto;text-align:left}#lap-list li{background:#f6f6f6;padding:8px 12px;border-radius:8px;margin-bottom:6px}
+.dash-head{display:flex;justify-content:space-between;flex-wrap:wrap}.card-container{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}.timer-card{width:calc(33.33% - 16px);min-width:240px;background:#fff;padding:18px;border-radius:12px}.timer-card input{width:100%;min-width:0;margin-bottom:10px}.timer-card p{font-size:28px;text-align:center}
+.game-layout{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.game-container{width:320px;text-align:center}#tetris{border:1px solid #ccc;background:#f0f0f0}.score-container{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}.controls-container{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}.control-button{padding:10px 12px;border:none;border-radius:10px;background:#4CAF50;color:#fff;cursor:pointer}.game-over-container{display:none;width:280px;text-align:center}.game-over-container.show{display:block}.game-over-text{font-size:32px;font-weight:bold}
+footer{background:#333;color:#fff;padding:18px;text-align:center;position:fixed;bottom:0;width:100%}
+@media(max-width:768px){#timer-display{font-size:44px}.timer-card{width:calc(50% - 12px)}}
+@media(max-width:480px){.timer-card{width:100%}#timer-display{font-size:32px}}

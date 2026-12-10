@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Studio Hub — Testimonials & Support</title>
+<meta name="description" content="Real stories from Fitness Studio members + fast support. Filter testimonials, submit your story, raise a ticket.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#testimonials">Skip to testimonials</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#">💪 Fitness <span>Studio</span></a>
+    <nav aria-label="Main">
+      <a href="#testimonials">Testimonials</a>
+      <a href="#support">Support</a>
+      <a href="#faq">FAQ</a>
+      <a href="#tickets">My Tickets</a>
+    </nav>
+    <div class="top-actions">
+      <select id="language-selector" aria-label="Language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option>
+      </select>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+      <a class="btn-small" href="#support">Get Help</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">MEMBERS • RESULTS • COMMUNITY</p>
+  <h1>Real people. <span>Real progress.</span></h1>
+  <p class="sub">Filter by story or rating, search a testimonial, submit your own — and if you need help, raise a ticket below. Everything is saved in this browser.</p>
+  <div class="hero-cta">
+    <a class="btn" href="#testimonials">Browse Stories</a>
+    <a class="btn ghost" href="#support">Raise a Ticket</a>
+  </div>
+  <div class="hero-stats">
+    <div><strong id="stat-avg">4.8 ★</strong><span>Average rating</span></div>
+    <div><strong id="stat-count">5</strong><span>Stories shown</span></div>
+    <div><strong>24h</strong><span>Support reply</span></div>
+    <div><strong id="stat-tickets">0</strong><span>Your tickets</span></div>
+  </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="wrap section">
+  <div class="section-head">
+    <div><h2>What members say</h2><p>Filter, search, sort, or add your story.</p></div>
+    <button id="export-btn" type="button" class="btn-small outline">⬇ Export Stories (JSON)</button>
+  </div>
+
+  <div class="controls" role="search">
+    <select id="category-filter" aria-label="Filter by category">
+      <option value="all">All categories</option><option value="success-stories">Success Stories</option><option value="customer-feedback">Customer Feedback</option>
+    </select>
+    <select id="rating-filter" aria-label="Filter by rating">
+      <option value="all">All ratings</option><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option>
+    </select>
+    <select id="sort-filter" aria-label="Sort testimonials">
+      <option value="newest">Newest first</option><option value="highest">Highest rated</option><option value="name">Name A–Z</option>
+    </select>
+    <input type="search" id="testimonial-search" placeholder="Search testimonials...">
+    <button id="clear-filters" type="button">Clear</button>
+  </div>
+
+  <div class="slider-controls">
+    <label>Autoplay <input type="checkbox" id="autoplay-enabled" checked></label>
+    <label>Delay <input type="range" id="autoplay-delay" min="1500" max="8000" step="500" value="4000"> <span id="delay-label">4.0s</span></label>
+    <label>Slides <select id="slides-per-view"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label>
+    <button id="shuffle-btn" type="button">🔀 Shuffle</button>
+    <button id="fav-only-btn" type="button" aria-pressed="false">⭐ Favourites only</button>
+  </div>
+
+  <div class="testimonial-slider">
+    <div class="slider-viewport"><div id="testimonial-track" class="slider-track"></div></div>
+    <div class="slider-nav">
+      <button id="prev-btn" type="button" aria-label="Previous">← Prev</button>
+      <div id="slider-dots" class="dots"></div>
+      <button id="next-btn" type="button" aria-label="Next">Next →</button>
+    </div>
+  </div>
+  <p id="no-results" class="no-results" hidden>No testimonials match your filters.</p>
+
+  <form id="testimonial-submission-form" class="add-form">
+    <h3>Share your story</h3>
+    <input type="text" id="testimonial-name" placeholder="Your name *" required>
+    <input type="text" id="testimonial-role" placeholder="e.g. Yoga Enthusiast">
+    <select id="testimonial-category"><option value="success-stories">Success Story</option><option value="customer-feedback">Customer Feedback</option></select>
+    <select id="testimonial-rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select>
+    <textarea id="testimonial-text" placeholder="Your testimonial *" required></textarea>
+    <div class="form-row"><button type="submit">Submit Testimonial</button><button type="button" id="reset-testimonials">Reset to Defaults</button></div>
+    <small>Saved in this browser (localStorage). Use Export to download JSON.</small>
+  </form>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="support-bg"><div class="wrap section">
+  <div class="support-grid">
+    <div>
+      <h2>Need support?</h2>
+      <p>Tell us what's wrong. Priority options change based on the category — billing can never be “Low”, for example.</p>
+      <ul class="help-list"><li>⚡ <b>Technical</b> — app, booking, login</li><li>💳 <b>Billing</b> — payments, plans</li><li>💬 <b>General</b> — anything else</li></ul>
+      <div class="priority-legend"><span class="pill low">Low</span><span class="pill med">Medium</span><span class="pill high">High</span><small>Colour shows priority at a glance.</small></div>
+      <div class="chatbox">
+        <h3>Quick chatbot (offline demo)</h3>
+        <div id="chatbot-response" class="chat-log"><p><b>Studio:</b> Hi! Ask about timings, pricing, or how to submit a testimonial.</p></div>
+        <div class="chat-row"><input id="chatbot-input" placeholder="Type a message..."><button id="chatbot-send-btn" type="button">Send</button></div>
+        <div class="chip-row"><button type="button" class="chip" data-q="What are the timings?">Timings</button><button type="button" class="chip" data-q="What is the price?">Pricing</button><button type="button" class="chip" data-q="How do I submit a testimonial?">Testimonial</button></div>
+      </div>
+    </div>
+
+    <form id="support-form" class="support-form" novalidate>
+      <h3>Create a support ticket</h3>
+      <div class="form-group"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required><span class="error-message" id="name-error"></span></div>
+      <div class="form-group"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required><span class="error-message" id="email-error"></span></div>
+      <div class="form-row">
+        <div class="form-group"><label for="issue-category">Issue Category *</label><select id="issue-category" name="issue-category" required><option value="">Select Category</option><option value="technical">Technical</option><option value="billing">Billing</option><option value="general">General</option></select><span class="error-message" id="issue-category-error"></span></div>
+        <div class="form-group"><label for="priority-level">Priority *</label><select id="priority-level" name="priority-level" required><option value="">Pick a category first</option></select><span class="error-message" id="priority-level-error"></span></div>
+      </div>
+      <div class="form-group"><label for="description">Detailed Description *</label><textarea id="description" name="description" required placeholder="What happened? What did you expect?"></textarea><span class="error-message" id="description-error"></span><small id="desc-count">0 / 500 characters</small></div>
+      <div class="form-group"><label for="attachment">Attach File (optional, JPG/PNG/PDF)</label><input type="file" id="attachment" name="attachment" accept=".jpg,.jpeg,.png,.pdf"><span class="error-message" id="attachment-error"></span><small id="file-info"></small></div>
+      <div class="form-row"><div class="form-group"><label for="cc-email">CC Email</label><input type="email" id="cc-email" name="cc-email"></div><div class="form-group"><label for="bcc-email">BCC Email</label><input type="email" id="bcc-email" name="bcc-email"></div></div>
+      <div class="form-row"><button type="submit" id="submit-btn">Submit Ticket</button><button type="reset" class="ghost-btn">Reset</button></div>
+      <div id="progress-indicator" hidden>Submitting...</div>
+      <div id="success-message" hidden>✅ Ticket created! We'll reply within 24 hours. (Demo — saved in this browser)</div>
+      <div id="error-message" hidden>❌ Please fix the errors above.</div>
+    </form>
+  </div>
+</div></section>
+
+<!-- TICKETS + FAQ -->
+<section id="tickets" class="wrap section">
+  <h2>My Tickets</h2><p>Tickets you raise here are listed below. Click a ticket to mark it resolved.</p>
+  <div class="ticket-controls"><input type="search" id="ticket-search" placeholder="Search tickets..."><select id="ticket-status"><option value="all">All statuses</option><option value="open">Open</option><option value="resolved">Resolved</option></select><button id="clear-tickets" type="button">Clear All Tickets</button></div>
+  <div id="ticket-list" class="ticket-list"></div>
+</section>
+
+<section id="faq" class="wrap section">
+  <h2>Frequently Asked Questions</h2>
+  <details open><summary>What are the gym timings?</summary><p>6 AM – 10 PM, all days.</p></details>
+  <details><summary>How much does membership cost?</summary><p>Plans start from ₹999/month. Ask in support for a custom quote.</p></details>
+  <details><summary>How do I submit a testimonial?</summary><p>Use the “Share your story” form above — it appears instantly.</p></details>
+  <details><summary>How fast is support?</summary><p>We aim to reply within 24 hours. Billing tickets are prioritised Medium or higher.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div class="social"><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="Twitter">Twitter</a><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="LinkedIn">LinkedIn</a></div><p>© 2026 Fitness Studio. All rights reserved.</p></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title Timer Studio - Countdown, Dashboard and Tetris</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<div class="brand" b Timer Studio</b span Countdown - Dashboard - Tetris</span</div>
+<nav class="tabs">
+<button class="tab-btn active" data-tab="countdown" Countdown Timer</button>
+<button class="tab-btn" data-tab="dashboard" Timer Dashboard</button>
+<button class="tab-btn" data-tab="tetris" Tetris Game</button>
+</nav>
+<select id="language-select">
+<option value="en" English</option>
+<option value="fr" French</option>
+<option value="es" Spanish</option>
+</select>
+</header>
+<main>
+<section id="tab-countdown" class="tab-panel active">
+<div class="timer-container card">
+<h1 id="timer-display" 00:00</h1>
+<p class="hint" Enter seconds, press Start. Use Lap to record splits.</p>
+<div class="row">
+<input id="duration-input" type="number" min="1" placeholder="Enter duration in seconds">
+<button id="start-button" class="btn primary" Start</button>
+<button id="stop-button" class="btn" disabled Stop</button>
+<button id="reset-button" class="btn ghost" disabled Reset</button>
+<button id="lap-button" class="btn ghost" Lap</button>
+</div>
+<ul id="lap-list"</ul>
+</div>
+</section>
+<section id="tab-dashboard" class="tab-panel">
+<div class="dash-head">
+<h2 id="title" Timer Dashboard</h2>
+<button id="add-timer-button" class="btn primary" Add Timer</button>
+</div>
+<div id="timer-container" class="card-container"</div>
+<p class="hint center" Add as many timers as you want. Each one runs independently.</p>
+</section>
+<section id="tab-tetris" class="tab-panel">
+<div class="game-layout">
+<div class="game-container card">
+<canvas id="tetris" width="240" height="400"</canvas>
+<div class="score-container">
+<span High Score: b id="high-score" 0</b</span>
+<span Score: b id="current-score" 0</b</span>
+<span Time: b id="time-taken" 00:00</b</span>
+</div>
+<div class="controls-container">
+<button class="control-button" id="left-button" Left</button>
+<button class="control-button" id="right-button" Right</button>
+<button class="control-button" id="down-button" Down</button>
+<button class="control-button" id="rotate-button" Rotate</button>
+</div>
+<div class="row center">
+<button id="tetris-start" class="btn primary" Start / Restart Tetris</button>
+<button id="tetris-pause" class="btn ghost" Pause</button>
+</div>
+<p class="hint center" Keyboard: Arrow keys move, Up / Space rotate, P pause</p>
+</div>
+<div class="game-over-container card" id="game-over-container">
+<span class="game-over-text" Game Over!</span>
+<p Your score: b id="final-score" 0</b</p>
+<button class="restart-button btn primary" id="restart-button" Restart</button>
+</div>
+</div>
+</section>
+</main>
+<footer p &copy; 2026 Timer Studio</p</footer>
+<script src="script.js"</script>
+</body>
+</html>

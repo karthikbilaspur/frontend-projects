@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timer + Tower Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><b>Timer + Tower Studio</b><span>Countdown - Dashboard - Tower Defense - Tower Builder</span></div>
+<nav class="tabs">
+<button class="tab-btn active" data-tab="timer">Timer Studio</button>
+<button class="tab-btn" data-tab="defense">Tower Defense</button>
+<button class="tab-btn" data-tab="builder">Tower Builder</button>
+</nav>
+<select id="language-select" aria-label="Language">
+<option value="en">English</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+</header>
+<main>
+<section id="tab-timer" class="tab-panel active">
+<div class="card timer-container">
+<h1 id="timer-display">00:00</h1>
+<p class="hint">Enter seconds, press Start. Lap records splits. Use a dashboard timer as a match timer for the games.</p>
+<div class="row">
+<input id="duration-input" type="number" min="1" placeholder="Enter duration in seconds">
+<button id="start-button" class="btn primary">Start</button>
+<button id="stop-button" class="btn" disabled>Stop</button>
+<button id="reset-button" class="btn ghost" disabled>Reset</button>
+<button id="lap-button" class="btn ghost">Lap</button>
+</div>
+<ul id="lap-list">
+</ul>
+<div class="dash-head">
+<h2 id="title">Timer Dashboard</h2>
+<button id="add-timer-button" class="btn primary">Add Timer</button>
+</div>
+<div id="timer-container" class="card-container">
+</div>
+<p class="hint center">Dashboard timers run independently.</p>
+</div>
+</section>
+<section id="tab-defense" class="tab-panel">
+<div class="card">
+<h2>Tower Defense</h2>
+<p class="hint">1) Pick a tower type  2) Click the canvas to place it  3) Press Start Wave. Enemies walk left to right - do not let them escape!</p>
+<div class="row wrap">
+<div id="game-info" class="pill">Score: <b id="score">0</b> | Health: <b id="health">100</b> | Level: <b id="level">1</b> | Wave: <b id="wave">0</b> | Wave time: <b id="wave-time">00:00</b></div>
+</div>
+<div class="row wrap">
+<button class="btn tower-pick active" data-type="sniper">Sniper (dmg 5, range 150)</button>
+<button class="btn tower-pick" data-type="machineGun">Machine Gun (dmg 1, fast)</button>
+<button class="btn tower-pick" data-type="splash">Splash (dmg 3, range 100)</button>
+<button id="start-wave" class="btn primary">Start Wave</button>
+<button id="defense-reset" class="btn ghost">Reset Defense</button>
+</div>
+<canvas id="canvas" width="800" height="400">
+<p class="hint center" id="defense-msg">Place towers, then start a wave.</p>
+</div>
+</section>
+<section id="tab-builder" class="tab-panel">
+<div class="card builder-wrap">
+<h2>Tower Builder (Stack)</h2>
+<p class="hint">The block slides left-right. Press Add Block to drop it. Land on the tower - the overhang is cut off. Miss completely and the tower falls!</p>
+<div class="row wrap">
+<div class="pill">Score: <b id="b-score">0</b> | Level: <b id="b-level">1</b> | High: <b id="b-high">0</b> | Time: <b id="b-time">00:00</b></div>
+<button id="add-block" class="btn primary">Add Block</button>
+<button id="builder-start" class="btn">Start / Restart</button>
+Block Color: <input type="color" id="block-color" value="#FF0000">
+</div>
+<div class="game-container" id="builder-area">
+<div class="tower" id="tower">
+</div>
+<div class="block moving" id="moving-block"></div>
+</div>
+<p class="hint center" id="builder-msg">Press Start, then Add Block to stack.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>(c) 2026 Timer + Tower Studio</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Studio - Word Rush, Sentence Typing + Timer</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><b>Typing Studio</b><span>Word Rush - Sentence Typing - Timer Studio</span></div>
+<nav class="tabs">
+<button class="tab-btn active" data-tab="words">Word Rush</button>
+<button class="tab-btn" data-tab="sentence">Sentence Typing</button>
+<button class="tab-btn" data-tab="timer">Timer Studio</button>
+<button id="theme-btn" class="btn ghost">Dark Mode</button>
+</nav>
+</header>
+<main>
+<section id="tab-words" class="tab-panel active">
+<div class="card">
+<h2>Word Rush</h2>
+<p class="hint">Type the word shown, then press Space or Enter. Time Attack = 60s. Word Chain = next word must start with the last letter. Speed Challenge = one word, fastest time.</p>
+<div class="row wrap">
+Difficulty: <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+Mode: <select id="game-mode"><option value="time-attack" selected>Time Attack</option><option value="word-chain">Word Chain</option><option value="speed-challenge">Speed Challenge</option></select>
+Language: <select id="language"><option value="english" selected>English</option><option value="spanish">Spanish</option><option value="french">French</option></select>
+<button id="start-button" class="btn primary">Start Game</button>
+<button id="high-scores-button" class="btn">High Scores</button>
+</div>
+<h2 id="word" class="big-word">Press Start</h2>
+<p id="chain-hint" class="hint"></p>
+<input id="text" type="text" placeholder="Type here..." autocomplete="off">
+<div class="stats">
+<div class="stat"><span>Score </span><b id="score">0</b></div>
+<div class="stat"><span>Accuracy </span><b id="accuracy">0</b></div>
+<div class="stat"><span>WPM </span><b id="wpm">0</b></div>
+<div class="stat"><span>Errors </span><b id="errors">0</b></div>
+<div class="stat"><span>Time </span><b id="time">60s</b></div>
+<div class="stat"><span>High Score </span><b id="high-score">0</b></div>
+</div>
+<div class="row wrap">
+<button id="settings-btn" class="btn ghost">Hide Settings</button>
+<button id="exit-button" class="btn ghost">Back to Menu</button>
+</div>
+<div id="end-game-container" class="end-game">
+</div>
+<div id="high-scores" class="high-scores">
+<h3>High Scores</h3>
+<ul id="high-score-list">
+</ul>
+<button id="close-high-scores" class="btn">Close</button>
+</div>
+</div>
+</section>
+<section id="tab-sentence" class="tab-panel">
+<div class="card">
+<h2>Sentence Typing</h2>
+<p class="hint">Type the whole sentence. Live per-character colours, WPM + accuracy, progress bar, clickable virtual keyboard, Practice mode (no timer pressure).</p>
+<div class="row wrap">
+Language: <select id="language-select"><option value="en" selected>English</option><option value="es">Spanish</option><option value="fr">French</option></select>
+Difficulty: <select id="difficulty-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+<button id="start-btn" class="btn primary">Start</button>
+<button id="reset-btn" class="btn" disabled>Reset</button>
+<button id="practice-btn" class="btn ghost">Practice</button>
+<button id="share-btn" class="btn ghost">Share Result</button>
+</div>
+<div class="stats">
+<div class="stat"><span>Time </span><b id="timer">60s</b></div>
+<div class="stat"><span>WPM </span><b id="wpm2">0</b></div>
+<div class="stat"><span>Accuracy </span><b id="accuracy2">0</b></div>
+<div class="stat"><span>High Score (WPM) </span><b id="high-score2">0</b></div>
+</div>
+<p id="text-to-type" class="passage">Press Start to get a sentence.</p>
+<textarea id="typing-area" placeholder="Start typing here..."></textarea>
+<div id="virtual-keyboard" class="keyboard"></div>
+<div id="progress-bar-container">
+<div id="progress-bar"></div>
+</div>
+</div>
+</section>
+<section id="tab-timer" class="tab-panel">
+<div class="card timer-container">
+<h2>Timer Studio</h2>
+<p class="hint">Countdown + Dashboard. Use it as a match timer for Word Rush / Sentence Typing, or on its own.</p>
+<h1 id="timer-display">00:00</h1>
+<div class="row">
+<input id="duration-input" type="number" min="1" placeholder="Enter duration in seconds">
+<button id="timer-start" class="btn primary">Start</button>
+<button id="timer-stop" class="btn" disabled>Stop</button>
+<button id="timer-reset" class="btn ghost" disabled>Reset</button>
+<button id="lap-button" class="btn ghost">Lap</button>
+</div>
+<ul id="lap-list">
+</ul>
+<div class="dash-head">
+<h3 id="dash-title">Timer Dashboard</h3>
+<button id="add-timer-button" class="btn primary">Add Timer</button>
+</div>
+<div id="timer-container" class="card-container">
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>(c) 2026 Typing Studio - Word Rush, Sentence Typing, Timer Studio</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

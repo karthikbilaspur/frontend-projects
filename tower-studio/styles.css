@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f0f0f0;min-height:100vh}
+.topbar{background:#111;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.brand b{font-size:20px}.brand span{display:block;font-size:12px;opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab-btn{background:#222;color:#fff;border:1px solid #333;padding:9px 14px;border-radius:999px;cursor:pointer}.tab-btn.active{background:#4CAF50}
+#language-select{padding:8px;border-radius:8px}
+main{max-width:980px;margin:0 auto;padding:24px 16px 90px}.tab-panel{display:none}.tab-panel.active{display:block}
+.card{background:#fff;padding:22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.timer-container{text-align:center}#timer-display{font-size:64px;margin:10px 0}.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}.row.wrap{justify-content:flex-start}
+input{padding:11px;border:1px solid #ccc;border-radius:8px;min-width:200px}.btn{padding:10px 18px;border:none;border-radius:8px;background:#4CAF50;color:#fff;cursor:pointer;font-weight:bold}.btn.ghost{background:#eee;color:#222}.btn:disabled{opacity:.5}.btn.active{outline:3px solid #111}
+.hint{color:#555}.center{text-align:center}.pill{background:#f6f6f6;padding:10px 14px;border-radius:999px;font-weight:bold}
+#lap-list{list-style:none;max-width:420px;margin:16px auto;text-align:left;padding:0}#lap-list li{background:#f6f6f6;padding:8px 12px;border-radius:8px;margin-bottom:6px}
+.dash-head{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}.card-container{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}.timer-card{width:calc(33.33% - 14px);min-width:230px;background:#f9f9f9;padding:16px;border-radius:12px}.timer-card input{width:100%;min-width:0;margin-bottom:8px}.timer-card p{font-size:28px;text-align:center}
+#canvas{border:1px solid #000;display:block;margin:12px auto;max-width:100%;background:#eaf5ea;cursor:crosshair}
+.game-container{position:relative;width:320px;height:480px;border:1px solid #000;margin:14px auto;overflow:hidden;background:#dff0ff}
+.tower{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px}
+.block{position:absolute;height:20px;background:red;border:1px solid #333}
+.block.moving{top:10px;left:0;width:100px}
+footer{background:#333;color:#fff;padding:16px;text-align:center;position:fixed;bottom:0;width:100%}
+@media(max-width:600px){.timer-card{width:100%}#timer-display{font-size:44px}}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Radio & Camera</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">📻📷</span><div><h1>Vintage Radio &amp; Camera</h1><p>Retro tone • Live camera • Instant snapshot</p></div></div>
+  <span class="badge">HTML • CSS • JS</span>
+</header>
+
+<main>
+  <!-- RADIO -->
+  <section class="card radio">
+    <div class="card-head"><h2>📻 Radio</h2><span class="status" id="radioStatus">Stopped</span></div>
+    <p class="hint">Pick a station tone, then press Play. The bars below are live.</p>
+
+    <div class="stations">
+      <button class="station active" data-freq="440" data-name="440 Hz • Tuning">440 Hz</button>
+      <button class="station" data-freq="528" data-name="528 Hz • Warm">528 Hz</button>
+      <button class="station" data-freq="880" data-name="880 Hz • Bright">880 Hz</button>
+      <button class="station" data-freq="220" data-name="220 Hz • Deep">220 Hz</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary play-button"><i class="fas fa-play"></i> Play</button>
+      <button class="btn pause-button"><i class="fas fa-pause"></i> Pause</button>
+      <button class="btn ghost" id="stopBtn"><i class="fas fa-stop"></i> Stop</button>
+    </div>
+
+    <label class="volume-row">
+      <i class="fas fa-volume-up"></i>
+      <input type="range" class="volume-slider" min="0" max="100" value="50">
+      <span class="volume-level">Volume: 50%</span>
+    </label>
+    <p class="now-playing" id="nowPlaying">Station: 440 Hz • Tuning</p>
+    <canvas class="visualizer" width="520" height="180"></canvas>
+  </section>
+
+  <!-- CAMERA -->
+  <section class="card camera">
+    <div class="card-head"><h2>📷 Camera</h2><span class="status" id="camStatus">Camera off</span></div>
+    <p class="hint">Start camera, wait for the preview, then take a photo.</p>
+
+    <div class="video-wrap">
+      <video class="camera-feed" width="520" height="340" playsinline muted></video>
+      <div class="video-empty" id="videoEmpty">Camera preview will appear here<br><small>Allow camera permission when asked</small></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="startCamBtn"><i class="fas fa-video"></i> Start Camera</button>
+      <button class="btn take-photo-button" disabled><i class="fas fa-camera"></i> Take Photo</button>
+      <button class="btn ghost" id="stopCamBtn" disabled><i class="fas fa-video-slash"></i> Stop</button>
+    </div>
+
+    <canvas class="photo-preview" width="520" height="340"></canvas>
+    <p class="photo-msg" id="photoMsg">No photo yet.</p>
+
+    <div class="social-media-sharing">
+      <button class="btn download-btn" id="downloadBtn" disabled><i class="fas fa-download"></i> Download Photo</button>
+      <button class="btn share-facebook-button"><i class="fab fa-facebook-f"></i> Share Page</button>
+      <button class="btn share-twitter-button"><i class="fab fa-twitter"></i> Share Page</button>
+    </div>
+    <p class="note">Note: Browsers can't share a local photo file directly to Facebook/X. Use <b>Download Photo</b>, then upload it.</p>
+    <p class="error" id="camError"></p>
+  </section>
+</main>
+
+<footer>Made for 100 Days • 100 Websites — Day Project: Vintage Radio &amp; Camera</footer>
+<script src="script.js"></script>
+</body>
+</html>

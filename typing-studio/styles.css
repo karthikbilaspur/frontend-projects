@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap');
+:root{--primary:#BBE0EF;--secondary:#06599F;--overlay:#1A1314;--gradient:#F2F3F4;--text:#F0F0ED;--radius:.5rem}
+*{box-sizing:border-box}body{font-family:'Syne Mono',monospace;margin:0;background:linear-gradient(315deg,var(--primary) 0%,var(--gradient) 100%);min-height:100vh}
+body.dark{--primary:#111827;--secondary:#1f2937;--gradient:#0f172a;--text:#f0f0ed;background:#0f172a;color:var(--text)}
+.topbar{background:#111;color:#fff;padding:14px 20px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.brand b{font-size:20px}.brand span{display:block;font-size:12px;opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab-btn{background:#222;color:#fff;border:1px solid #333;padding:9px 14px;border-radius:999px;cursor:pointer}.tab-btn.active{background:#4CAF50}
+main{max-width:900px;margin:0 auto;padding:24px 16px 90px}.tab-panel{display:none}.tab-panel.active{display:block}
+.card{background:var(--secondary);color:var(--text);padding:22px;border-radius:var(--radius);box-shadow:0 3px 5px var(--overlay)}
+body.dark .card{background:#1f2937}
+h2{margin-top:0}.hint{opacity:.9}.big-word{font-size:42px;text-align:center;min-height:60px;letter-spacing:1px}
+#text{width:100%;padding:14px;font-size:20px;font-family:inherit;border-radius:var(--radius);border:none}
+#text.correct{outline:3px solid #4CAF50}#text.wrong{outline:3px solid #e11d48}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.row.wrap{justify-content:flex-start}
+select,input{padding:9px;border-radius:var(--radius);border:1px solid #ccc;font-family:inherit}
+.btn{cursor:pointer;font-size:14px;font-family:inherit;border-radius:var(--radius);padding:10px 15px;border:none;background:#fff;color:#111}.btn.primary{background:#4CAF50;color:#fff}.btn.ghost{background:#e5e7eb}.btn:hover{background:var(--overlay);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:rgba(255,255,255,.15);padding:10px;border-radius:var(--radius);text-align:center}.stat b{display:block;font-size:20px}
+.passage{font-size:24px;font-weight:bold;line-height:1.6;min-height:80px;background:rgba(255,255,255,.12);padding:14px;border-radius:var(--radius)}
+.passage span.ok{color:#4ade80}.passage span.bad{color:#f87171;text-decoration:underline}.passage span.current{background:#facc15;color:#111;border-radius:3px}
+#typing-area{width:100%;height:100px;padding:10px;font-size:18px;border-radius:var(--radius);border:1px solid #ccc;font-family:inherit}
+.keyboard{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px 0}.key{width:40px;height:40px;border:1px solid #ccc;border-radius:5px;background:#f0f0f0;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center}.key:hover{background:#ccc}.key.active{background:#4CAF50;color:#fff}
+#progress-bar-container{width:100%;height:10px;background:#ccc;border-radius:5px;overflow:hidden}#progress-bar{width:0%;height:10px;background:#4CAF50;transition:width .3s}
+.end-game{display:none;background:rgba(0,0,0,.35);padding:16px;border-radius:var(--radius);margin-top:14px}.end-game.show{display:block}
+.high-scores{display:none;margin-top:14px;background:rgba(255,255,255,.12);padding:12px;border-radius:var(--radius)}
+.timer-container{text-align:center}#timer-display{font-size:64px;margin:10px 0}.dash-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.card-container{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.timer-card{width:calc(33% - 12px);min-width:220px;background:rgba(255,255,255,.12);padding:14px;border-radius:var(--radius)}.timer-card input{width:100%;margin-bottom:8px}.timer-card p{font-size:26px;text-align:center}
+#lap-list{list-style:none;max-width:420px;margin:12px auto;text-align:left;padding:0}#lap-list li{background:rgba(255,255,255,.15);padding:8px 12px;border-radius:8px;margin-bottom:6px}
+footer{background:#333;color:#fff;padding:16px;text-align:center;position:fixed;bottom:0;width:100%}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.big-word{font-size:30px}.passage{font-size:18px}}
+@media(max-width:480px){.timer-card{width:100%}#timer-display{font-size:40px}.keyboard{display:none}}
